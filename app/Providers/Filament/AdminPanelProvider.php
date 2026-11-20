@@ -30,8 +30,11 @@ class AdminPanelProvider extends PanelProvider
             ->passwordReset()
             ->profile()
             ->brandName('ZAFFICO Admin')
+            ->brandLogo(fn () => view('filament.brand'))
+            ->favicon(asset('images/brand/zaffico-icon.png'))
+            ->darkMode(false)
             ->colors([
-                'primary' => Color::Green,
+                'primary' => Color::hex('#586f3d'),
             ])
             ->navigationGroups(['Content', 'Organisation', 'Administration'])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
