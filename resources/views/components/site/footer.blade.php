@@ -1,44 +1,65 @@
 @php
     $contact = config('zaffico.contact');
-    $social = array_filter(config('zaffico.social'));
+    $aboutLinks = [
+        'Background' => route('about').'#background',
+        'Corporate Governance' => route('about').'#corporate-governance',
+        'Corporate Values' => route('about').'#values',
+        'CSR' => route('about').'#csr',
+        'Governance' => route('about').'#governance',
+        'Health and Safety' => route('about').'#health-and-safety',
+        'Board Members' => route('team').'#board',
+        'Management Team' => route('team').'#management',
+    ];
 @endphp
 
-<footer class="bg-brand-green-900 text-white/75">
-    <div class="container-site grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12">
-        <div class="lg:col-span-5">
-            <a href="{{ route('home') }}" class="inline-flex items-center gap-3">
-                <img src="{{ asset('images/brand/zaffico-icon-gold.png') }}" alt="" class="size-12">
-                <span class="font-display text-2xl font-bold tracking-wide text-white">ZAFFICO</span>
+<footer class="bg-brand-green-900 text-sm text-white/75">
+    <div class="container-site grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+        <div class="sm:col-span-2 lg:col-span-4">
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-4">
+                <img src="{{ asset('images/brand/zaffico-icon-gold.png') }}" alt="" class="size-16 shrink-0">
+                <span>
+                    <span class="block max-w-56 font-display text-base leading-snug font-bold tracking-wide text-white uppercase">
+                        {{ config('zaffico.legal_name') }}
+                    </span>
+                    <span class="mt-1 block font-display text-sm text-brand-gold italic">{{ config('zaffico.tagline') }}</span>
+                </span>
             </a>
-            <p class="mt-5 max-w-md text-sm leading-relaxed">{{ config('zaffico.summary') }}</p>
 
-            @if ($social)
-                <div class="mt-6 flex flex-wrap gap-3">
-                    @foreach ($social as $network => $url)
-                        <a href="{{ $url }}" target="_blank" rel="noopener"
-                            class="rounded-full border border-white/20 px-4 py-1.5 text-xs font-medium capitalize hover:border-brand-gold hover:text-brand-gold">
-                            {{ $network === 'x' ? 'X' : $network }}
-                        </a>
-                    @endforeach
+            <dl class="mt-8 space-y-4 leading-relaxed">
+                <div>
+                    <dt class="font-semibold text-white">Vision</dt>
+                    <dd class="mt-1">&ldquo;{{ config('zaffico.vision') }}&rdquo;</dd>
                 </div>
-            @endif
+                <div>
+                    <dt class="font-semibold text-white">Mission</dt>
+                    <dd class="mt-1">&ldquo;{{ config('zaffico.mission') }}&rdquo;</dd>
+                </div>
+            </dl>
+
+            <x-site.social-links circled class="mt-8 gap-3" />
         </div>
 
-        <div class="lg:col-span-3">
-            <h2 class="font-display text-sm font-semibold tracking-widest text-brand-gold uppercase">Explore</h2>
-            <ul class="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
-                <li><a href="{{ route('about') }}" class="hover:text-white">About us</a></li>
-                <li><a href="{{ route('news.index') }}" class="hover:text-white">News</a></li>
-                <li><a href="{{ route('gallery.index') }}" class="hover:text-white">Gallery</a></li>
-                <li><a href="{{ route('team') }}" class="hover:text-white">Our team</a></li>
-                <li><a href="{{ route('downloads') }}" class="hover:text-white">Downloads</a></li>
-                <li><a href="{{ route('contact') }}" class="hover:text-white">Contact</a></li>
+        <div class="lg:col-span-2">
+            <h2 class="font-display text-base font-semibold text-white">About us</h2>
+            <ul class="mt-5 space-y-3">
+                @foreach ($aboutLinks as $label => $url)
+                    <li><a href="{{ $url }}" class="hover:text-brand-gold">{{ $label }}</a></li>
+                @endforeach
             </ul>
         </div>
 
-        <div class="sm:col-span-2 lg:col-span-4">
-            <h2 class="font-display text-sm font-semibold tracking-widest text-brand-gold uppercase">Contact</h2>
-            <ul class="mt-5 space-y-4 text-sm">
+        <div class="lg:col-span-3">
+            <h2 class="font-display text-base font-semibold text-white">Plantations</h2>
+            <ul class="mt-5 columns-2 gap-x-6">
+                @foreach (config('zaffico.plantations') as $plantation)
+                    <li class="mb-3 break-inside-avoid">{{ $plantation }}</li>
+                @endforeach
+            </ul>
+        </div>
+
+        <div class="sm:col-span-2 lg:col-span-3">
+            <h2 class="font-display text-base font-semibold text-white">Contact</h2>
+            <ul class="mt-5 space-y-4">
                 <li class="flex gap-3">
                     <x-site.icon name="map-pin" class="mt-0.5 text-brand-gold" />
                     <span>{!! collect($contact['address'])->map(fn ($line) => e($line))->implode('<br>') !!}</span>
@@ -59,10 +80,9 @@
         </div>
     </div>
 
-    <div class="border-t border-white/10">
-        <div class="container-site flex flex-col gap-2 py-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
-            <p>&copy; {{ now()->year }} {{ config('zaffico.legal_name') }}. All rights reserved.</p>
-            <p>{{ config('zaffico.tagline') }}</p>
+    <div class="bg-black/20">
+        <div class="container-site py-6 text-xs text-white/60">
+            <p>&copy; {{ now()->year }} {{ config('zaffico.legal_name') }}. All Rights Reserved.</p>
         </div>
     </div>
 </footer>

@@ -59,6 +59,28 @@ class PublicSiteTest extends TestCase
             ->assertDontSee('Hidden album');
     }
 
+    public function test_footer_shows_company_information(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee(config('zaffico.vision'))
+            ->assertSee(config('zaffico.mission'))
+            ->assertSee('Mushindamo')
+            ->assertSee(config('zaffico.contact.email'))
+            ->assertDontSee('ZAFFICO on Facebook');
+    }
+
+    public function test_configured_social_links_are_shown(): void
+    {
+        config(['zaffico.social.facebook' => 'https://www.facebook.com/zaffico']);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('href="https://www.facebook.com/zaffico"', false)
+            ->assertSee('ZAFFICO on Facebook')
+            ->assertDontSee('ZAFFICO on LinkedIn');
+    }
+
     #[DataProvider('placeholderPages')]
     public function test_placeholder_pages_render(string $uri, string $title): void
     {

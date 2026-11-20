@@ -1,6 +1,5 @@
 @php
     $contact = config('zaffico.contact');
-    $social = array_filter(config('zaffico.social'));
 @endphp
 
 <div class="bg-brand-green-900 text-xs text-white/80">
@@ -25,16 +24,8 @@
             </li>
         </ul>
 
-        @if ($social)
-            <ul class="hidden items-center gap-4 sm:flex">
-                @foreach ($social as $network => $url)
-                    <li>
-                        <a href="{{ $url }}" target="_blank" rel="noopener" class="capitalize hover:text-brand-gold">
-                            {{ $network === 'x' ? 'X' : $network }}
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
-        @endif
+        <div class="hidden sm:block">
+            <x-site.social-links class="gap-4" />
+        </div>
     </div>
 </div>

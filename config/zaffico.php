@@ -9,10 +9,19 @@ return [
 
     'name' => 'ZAFFICO',
 
-    'legal_name' => 'Zambia Forestry and Forest Industries Corporation Limited',
+    'legal_name' => 'Zambia Forestry and Forest Industries Corporation PLC',
 
-    // PLACEHOLDER: confirm the official tagline.
-    'tagline' => 'Growing Zambia\'s forests for generations',
+    'tagline' => 'Timber is Our Business',
+
+    'vision' => 'A leading supplier of quality Forest and Agroforestry products in the region.',
+
+    'mission' => 'To establish and manage industrial exotic forest plantations and agroforestry products '
+        .'in order to meet demand and maximise return on investment.',
+
+    'plantations' => [
+        'Dola Hill', 'Ichimpe', 'Chati', 'Lamba', 'Kawambwa', 'Shiwangandu',
+        'Kasama', 'Nakonde', 'Luposhi', 'Kalumbila', 'Mushindamo',
+    ],
 
     // PLACEHOLDER: confirm wording with the communications team.
     'summary' => 'ZAFFICO manages industrial forest plantations in Zambia and produces treated poles, sawn timber and quality seedlings, '
@@ -38,8 +47,9 @@ return [
     // PLACEHOLDER: add the official social media page URLs; empty entries are hidden.
     'social' => [
         'facebook' => '',
-        'linkedin' => '',
         'x' => '',
+        'linkedin' => '',
+        'instagram' => '',
         'youtube' => '',
     ],
 

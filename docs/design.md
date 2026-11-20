@@ -43,7 +43,7 @@ These are defined once in `resources/css/app.css` or as Blade components, and re
 | --- | --- | --- |
 | Contact bar | `components/site/top-bar.blade.php` | Thin dark green bar above the header with phone, email and address (as on the current site), plus social media links once added. On phones only the phone and "Email us" show. It scrolls away; the header below it stays. |
 | Header | `components/site/header.blade.php` | White, sticks to the top when scrolling. Tree icon and "ZAFFICO", main menu, green "Contact us" button. On phones the menu collapses behind a menu button. |
-| Footer | `components/site/footer.blade.php` | Dark green. Company summary, quick links, contact details, social media links (hidden until URLs are added), copyright. |
+| Footer | `components/site/footer.blade.php` | Dark green, with the same wording as the current site's footer: tree logo with company name and "Timber is Our Business", vision, mission, social media icons (hidden until URLs are added), "About us" links, the list of plantations, contact details, copyright. |
 | Page banner | `components/site/page-header.blade.php` | Green band at the top of every inner page with breadcrumb, page title and optional introduction. |
 | News card | `components/site/news-card.blade.php` | Cover image, date, title, excerpt, "Read more". The whole card is clickable. |
 | Buttons | `.btn` with `.btn-primary`, `.btn-gold`, `.btn-outline`, `.btn-outline-light` | Rounded "pill" buttons. Gold and light outline are for dark backgrounds. |
