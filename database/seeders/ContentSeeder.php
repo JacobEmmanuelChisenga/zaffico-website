@@ -37,10 +37,10 @@ class ContentSeeder extends Seeder
 
     private function seedNews(): void
     {
-        NewsPost::factory(12)->make()->each(function (NewsPost $post) {
+        foreach (NewsPost::factory(12)->make() as $post) {
             $post->cover_image = $this->placeholderImage('news', $post->title);
             $post->save();
-        });
+        }
 
         NewsPost::factory(2)->draft()->create();
         NewsPost::factory()->scheduled()->create();
