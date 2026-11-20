@@ -121,12 +121,12 @@ class ContentModelsTest extends TestCase
     public function test_document_file_metadata_is_recorded(): void
     {
         Storage::fake('public');
-        $path = UploadedFile::fake()->create('report.pdf', 120, 'application/pdf')->store('documents', 'public');
+        $path = UploadedFile::fake()->createWithContent('report.pdf', "%PDF-1.4\n".str_repeat('x', 2048))->store('documents', 'public');
 
         $document = Document::factory()->create(['file_path' => $path]);
 
-        $this->assertSame(Storage::disk('public')->size($path), $document->file_size);
-        $this->assertNotNull($document->mime_type);
+        $this->assertSame(2057, $document->file_size);
+        $this->assertSame('application/pdf', $document->mime_type);
     }
 
     public function test_database_seeder_runs(): void

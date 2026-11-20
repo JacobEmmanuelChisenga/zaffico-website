@@ -49,8 +49,10 @@ php artisan zaffico:create-admin --super
 composer dev                  # or: php artisan serve  +  npm run dev
 ```
 
-- Public site: <http://localhost:8000>
-- Admin CMS: <http://localhost:8000/admin>
+- Public site: <http://127.0.0.1:8000>
+- Admin CMS: <http://127.0.0.1:8000/admin>
+
+Open the site at the same address as `APP_URL`. If they differ (for example `localhost` vs `127.0.0.1`), uploaded image previews in the CMS will not load.
 
 ### Useful commands
 

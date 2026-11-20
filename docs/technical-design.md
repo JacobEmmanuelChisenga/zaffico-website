@@ -173,7 +173,7 @@ Key `.env` values:
 | `APP_NAME` | `ZAFFICO` | `ZAFFICO` |
 | `APP_ENV` | `local` | `production` |
 | `APP_DEBUG` | `true` | `false` |
-| `APP_URL` | `http://localhost:8000` | `https://<domain>` |
+| `APP_URL` | `http://127.0.0.1:8000` | `https://<domain>` |
 | `DB_CONNECTION` | `pgsql` | `pgsql` |
 | `FILESYSTEM_DISK` | `public` | `public` (or `s3`) |
 | `MAIL_MAILER` | `log` | `smtp` |

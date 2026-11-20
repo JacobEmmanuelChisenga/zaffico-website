@@ -46,25 +46,24 @@ Every section works the same way:
 
 ## 5. Gallery
 
-1. Go to **Gallery**, then click **New** to create an album.
-2. Enter a **Title** and **Description**, and upload a **Cover image**.
-3. Under **Items**, add photos and videos:
-   - **Image**: upload one or more photos.
-   - **Video**: paste a YouTube or Vimeo link.
-   - Add an optional **Caption** to each item.
-4. Drag items to change their order.
-5. Click **Create** or **Save**.
+1. Go to **Gallery**, then click **New album**.
+2. Enter a **Title** and **Description**, upload a **Cover image**, and click **Create**.
+3. The album opens for editing. Scroll down to **Photos and videos**:
+   - **Upload images**: select up to 50 photos at once. They are added to the end of the album.
+   - **Add item**: add a single photo, or choose **Video** and paste a YouTube or Vimeo link. You can add a **Caption** here.
+   - To add or change a caption on an existing photo, click **Edit** on its row.
+4. To change the order, click the reorder button above the list, drag the rows, then click it again to finish.
 
 Deleting an album also deletes all of its photos.
 
 ## 6. Team
 
-1. Go to **Team Members**, then click **New**.
+1. Go to **Team**, then click **New team member**.
 2. Enter **Name** and **Position**, then choose the **Group** (*Board* or *Management*).
 3. Upload a **Photo**. Square, head-and-shoulders photos look best.
 4. Add a short **Biography**.
-5. Click **Create**.
-6. Use **Reorder** to set the order people appear in on the website (for example, the Board Chairperson first).
+5. Click **Create**. New members are added to the end of their group.
+6. To set the order people appear in on the website (for example, the Board Chairperson first), click the reorder button above the list and drag the rows. Turn off **Show on website** to hide someone without deleting them.
 
 ## 7. Documents (Downloads)
 
