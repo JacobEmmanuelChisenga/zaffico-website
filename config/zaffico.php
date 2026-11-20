@@ -30,7 +30,7 @@ return [
 
     'plantations' => [
         'Dola Hill', 'Ichimpe', 'Chati', 'Lamba', 'Kawambwa', 'Shiwangandu',
-        'Kasama', 'Nakonde', 'Luposhi', 'Kalumbila', 'Mushindamo',
+        'Kasama', 'Nakonde', 'Lupososhi', 'Kalumbila', 'Mushindamo',
     ],
 
     // PLACEHOLDER: confirm wording with the communications team.
