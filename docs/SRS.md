@@ -427,6 +427,8 @@ The system is accepted for launch when:
 - Careers and online job applications
 - CMS-editable static pages and homepage slider
 - Contact form with messages stored in the CMS
+- Newsletter sign-up ("Subscribe Now" in the footer) with subscribers listed and exportable in the CMS
+- Individual plantation pages (Dola Hill, Ichimpe, Chati and others listed in the footer)
 - Multi-language support
 - Role-based permissions with finer control (for example Filament Shield)
 - Analytics dashboard
