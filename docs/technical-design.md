@@ -174,10 +174,18 @@ All tables also have `id` (bigint primary key) and `created_at` / `updated_at` t
 
 ## 5. Key implementation rules
 
-- **Publishing scopes:** each publishable model has a `scopePublished()` query scope. Public controllers must always use it.
-- **Slugs:** generated from the title or name in a model `saving` event when empty, and validated as unique in Filament forms.
+- **Visibility scopes:** public controllers must always filter with these query scopes:
+  - `NewsPost::published()`: published and `published_at` reached
+  - `Document::published()`: published and `published_at` empty or reached
+  - `GalleryAlbum::published()`
+  - `Product::active()` (plus `featured()` for the home page)
+  - `TeamMember::active()`
+  - `Product`, `ProductCategory`, and `TeamMember` also have an `ordered()` scope (by `sort_order`, then name).
+- **Slugs:** the `App\Models\Concerns\HasSlug` trait fills an empty slug from the title (or name) on save and appends `-2`, `-3`, and so on to keep it unique. Filament forms also validate uniqueness.
 - **Enums:** `TeamGroup`, `DocumentCategory`, and `GalleryItemType` are PHP backed enums cast on the models and used as Filament select options.
-- **File cleanup:** model `deleting` / `updating` events remove files that have been replaced or deleted from the `public` disk.
+- **File cleanup:** the `App\Models\Concerns\DeletesFiles` trait removes a model's files (listed in `fileAttributes()`) from the `public` disk when they are replaced or the record is deleted. Deleting a gallery album deletes its items through Eloquent so their images are removed too.
+- **Document metadata:** `Document` fills `mime_type` and `file_size` from the stored file whenever `file_path` changes.
+- **Sample data:** `php artisan migrate:fresh --seed` creates a Super Admin (`test@example.com` / `password`) and sample content with placeholder images and PDFs. Seeding does nothing in production.
 - **Admin access:** `User` implements `Filament\Models\Contracts\FilamentUser`; `canAccessPanel()` returns `$this->is_admin`. The user resource is visible only to users with `is_super_admin`, enforced by a `UserPolicy`.
 - **Uploads:** Filament `FileUpload` fields use `->disk('public')`, a per-type `->directory()`, `->acceptedFileTypes()`, and `->maxSize()` as set out in the SRS.
 - **N+1 prevention:** eager load relations (`category`, `items`) in public controllers.
