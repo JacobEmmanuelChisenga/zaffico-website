@@ -76,9 +76,9 @@ class ContentSeeder extends Seeder
     {
         TeamMember::query()->delete();
 
-        // Real Board of Directors. Photos live in public/images/boardmembers/ and are
-        // copied into storage so admins can replace them later through the CMS.
-        // Management Team will be added when ZAFFICO confirms those profiles.
+        // Real profiles. Source photos live under public/images/ and are copied into
+        // storage so admins can replace them later through the CMS.
+        // Mundia Mundia appears on both Board and Management, as on the current site.
         $board = [
             [
                 'name' => 'Dr. Alvert Namasamu Ng\'andu',
@@ -143,28 +143,96 @@ class ContentSeeder extends Seeder
             ],
         ];
 
+        $management = [
+            [
+                'name' => 'Mundia Mundia',
+                'position' => 'Managing Director',
+                'photo' => 'MD-Zaffico-51-scaled-1-400x400.jpg',
+                'bio' => "Mundia is a senior executive with over 20 years' experience in the private and public sectors.\n\n"
+                    .'He holds a Bachelor\'s Degree in Accounting from Copperbelt University and a Master\'s in Business Administration from Heriot-Watt University, Edinburgh, Scotland.',
+            ],
+            [
+                'name' => 'Brian Jere',
+                'position' => 'Finance Director',
+                'photo' => 'Mr-Jere_a-400x400.jpg',
+                'bio' => "Brian is a Chartered Accountant and Certified Enterprise Risk Officer who holds a Bachelor's Degree in Accountancy from Copperbelt University. He has over 19 years' experience in corporate restructuring, risk management and internal audit.\n\n"
+                    .'Before becoming Finance Director, he served as Director Internal Audit at ZAFFICO. Earlier roles include Chief Internal Auditor at the Rural Electrification Authority and positions at the Zambia Development Agency and the Zambia Privatisation Agency.',
+            ],
+            [
+                'name' => 'Veronica Lumbo',
+                'position' => 'Director Human Resource',
+                'photo' => 'Veronica.jpg',
+                'bio' => 'Veronica is an experienced Human Resource Practitioner who holds a Bachelor of Arts Degree in Demography and Economics from the University of Zambia and a Master of Science Degree in Labour Relations and Human Resource from the University of Rhode Island, USA.',
+            ],
+            [
+                'name' => 'Mulawo Mwaba',
+                'position' => 'Director Legal',
+                'photo' => 'Mulawo Mwaba.jpg',
+                'bio' => 'Mulawo is a legal practitioner with over 10 years\' experience. He is a holder of a Bachelor of Laws degree from the University of Zambia and an advocate of the High Court for Zambia.',
+            ],
+            [
+                'name' => 'Ireen Lungu Chipili',
+                'position' => 'Head – Commercial',
+                'photo' => 'Irene.jpg',
+                'bio' => "Irene has a diverse portfolio in strategic communication embracing environmental conservation, Corporate Social Responsibility, and governance.\n\n"
+                    .'She holds a Bachelor of Arts degree from the University of Zambia (UNZA), a Master of Science in Project Management and a Master of Public Relations.',
+            ],
+            [
+                'name' => 'Mapande Mapande',
+                'position' => 'Head ICT',
+                'photo' => 'Mapande.jpg',
+                'bio' => 'Mapande is an ICT professional with over 10 years\' experience. He holds a Master of Business Administration and a Bachelor\'s Degree in Information Technology from Northrise University.',
+            ],
+            [
+                'name' => 'Khayalami Ngono',
+                'position' => 'Head – Strategy & Business Development',
+                'photo' => 'khayalami.jpg',
+                'bio' => 'Khayalami is a seasoned Corporate Finance professional with over 14 years of experience. He holds a Bachelor of Arts degree from the University of Zambia.',
+            ],
+            [
+                'name' => 'Boniface Locha',
+                'position' => 'Head Procurement',
+                'photo' => 'Boniface.jpg',
+                'bio' => "Boniface is a Procurement Specialist with wide hands-on experience in major construction works, goods and equipment, consultancy services, running and service contracts, and strategic sourcing.\n\n"
+                    .'He has experience in the banking and financial sector and in government and quasi-government institutions, having worked for the Zambia Public Procurement Agency (ZPPA), the Ministry of Tourism, the Zambia Revenue Authority and the National Savings and Credit Bank.',
+            ],
+        ];
+
         foreach ($board as $order => $member) {
-            TeamMember::create([
-                'name' => $member['name'],
-                'position' => $member['position'],
-                'group' => TeamGroup::Board,
-                'photo' => $this->copyPublicImage('images/boardmembers/'.$member['photo'], 'team'),
-                'bio' => $member['bio'],
-                'sort_order' => $order,
-                'is_active' => true,
-            ]);
+            $this->createTeamMember($member, TeamGroup::Board, $order, 'images/boardmembers');
+        }
+
+        foreach ($management as $order => $member) {
+            $this->createTeamMember($member, TeamGroup::Management, $order, 'images/managementteam');
         }
     }
 
-    private function copyPublicImage(string $relativePublicPath, string $directory): string
+    /**
+     * @param  array{name: string, position: string, photo: string, bio: string}  $member
+     */
+    private function createTeamMember(array $member, TeamGroup $group, int $order, string $photoFolder): void
+    {
+        TeamMember::create([
+            'name' => $member['name'],
+            'position' => $member['position'],
+            'group' => $group,
+            'photo' => $this->copyPublicImage($photoFolder.'/'.$member['photo'], 'team', $member['name']),
+            'bio' => $member['bio'],
+            'sort_order' => $order,
+            'is_active' => true,
+        ]);
+    }
+
+    private function copyPublicImage(string $relativePublicPath, string $directory, string $label): string
     {
         $source = public_path($relativePublicPath);
 
         if (! is_file($source)) {
-            throw new \RuntimeException("Missing board photo: {$relativePublicPath}");
+            throw new \RuntimeException("Missing team photo: {$relativePublicPath}");
         }
 
-        $path = $directory.'/'.basename($relativePublicPath);
+        $extension = pathinfo($source, PATHINFO_EXTENSION) ?: 'jpg';
+        $path = $directory.'/'.Str::slug($label).'.'.$extension;
         Storage::disk('public')->put($path, file_get_contents($source));
 
         return $path;
