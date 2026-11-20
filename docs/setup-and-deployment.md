@@ -41,9 +41,9 @@ php artisan migrate --seed
 # 4. Make uploaded files publicly reachable
 php artisan storage:link
 
-# 5. Create your first admin user
-php artisan make:filament-user
-# then set is_admin (and is_super_admin) to true for that user
+# 5. Create your first admin user (prompts for name, email, password)
+php artisan zaffico:create-admin --super
+# omit --super for a Content Editor
 
 # 6. Run the app
 composer dev                  # or: php artisan serve  +  npm run dev
