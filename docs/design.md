@@ -199,25 +199,31 @@ The About page text is fixed (not edited in the CMS) and will be provided by ZAF
 - Clicking a photo opens it full screen (a "lightbox") with captions and next/previous arrows. It works with the keyboard (arrows and Escape) and with swiping on phones.
 - Videos show a play icon and open the YouTube or Vimeo player.
 
-### Our team
+### Our team (built)
+
+Reached from "Board Members" and "Management Team" in the About dropdown (`/team#board` and `/team#management`). Content comes from the Team CMS resource: only active members, in the order set by admins.
 
 ```
 | PAGE BANNER: Our team                                        |
+|  Jump to: Board of Directors | Management Team               |
 +--------------------------------------------------------------+
 |  BOARD OF DIRECTORS (#board)                                 |
 |  [photo]        [photo]        [photo]        [photo]        |
 |  Name           Name           Name           Name           |
 |  Position       Position       Position       Position       |
+|  "Read biography" when a bio is set                          |
 +--------------------------------------------------------------+
 |  MANAGEMENT TEAM (#management)                               |
 |  [photo]        [photo]        [photo]        [photo]        |
 |  Name, Position ...                                          |
 +--------------------------------------------------------------+
+|  Biography pop-up: photo, name, position, bio paragraphs     |
++--------------------------------------------------------------+
 ```
 
-- Members appear in the order set in the CMS. Only active members are shown.
 - Members without a photo show the tree placeholder.
-- If a member has a biography, clicking their card opens it in a pop-up window.
+- Members without a biography are shown but are not clickable.
+- If both sections are empty, a "profiles are being prepared" message is shown.
 
 ### Downloads
 

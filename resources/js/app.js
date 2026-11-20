@@ -54,3 +54,39 @@ document.querySelectorAll('[data-dropdown]').forEach((dropdown) => {
 
     dropdown.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
 });
+
+const memberDialog = document.getElementById('member-dialog');
+
+if (memberDialog) {
+    const photo = document.getElementById('member-dialog-photo');
+    const name = document.getElementById('member-dialog-name');
+    const position = document.getElementById('member-dialog-position');
+    const text = document.getElementById('member-dialog-text');
+
+    const openMember = (card) => {
+        const bio = card.querySelector('[data-member-bio]');
+        if (!bio) return;
+
+        photo.replaceChildren(bio.content.querySelector('[data-member-photo]').cloneNode(true));
+        name.replaceChildren(bio.content.querySelector('[data-member-name]').cloneNode(true));
+        position.replaceChildren(bio.content.querySelector('[data-member-position]').cloneNode(true));
+        text.replaceChildren(...bio.content.querySelector('[data-member-text]').cloneNode(true).childNodes);
+        memberDialog.showModal();
+    };
+
+    document.querySelectorAll('[data-member-open]').forEach((card) => {
+        card.addEventListener('click', () => openMember(card));
+        card.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openMember(card);
+            }
+        });
+    });
+
+    memberDialog.querySelector('[data-member-close]').addEventListener('click', () => memberDialog.close());
+
+    memberDialog.addEventListener('click', (event) => {
+        if (event.target === memberDialog) memberDialog.close();
+    });
+}

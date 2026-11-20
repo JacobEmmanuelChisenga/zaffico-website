@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Enums\TeamGroup;
 use App\Models\GalleryAlbum;
 use App\Models\NewsPost;
+use App\Models\TeamMember;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -101,6 +103,51 @@ class PublicSiteTest extends TestCase
             ->assertSee('href="'.route('about.background').'"', false);
     }
 
+    public function test_team_page_shows_active_board_and_management_members(): void
+    {
+        $chair = TeamMember::factory()->board()->create([
+            'name' => 'Ada Board',
+            'position' => 'Board Chairperson',
+            'sort_order' => 1,
+            'bio' => "Ada leads the board.\n\nShe joined in 2018.",
+        ]);
+        $director = TeamMember::factory()->create([
+            'name' => 'Bwalya Manager',
+            'position' => 'Managing Director',
+            'group' => TeamGroup::Management,
+            'sort_order' => 1,
+        ]);
+        TeamMember::factory()->board()->create([
+            'name' => 'Hidden Director',
+            'is_active' => false,
+        ]);
+        TeamMember::factory()->board()->create([
+            'name' => 'Later Director',
+            'sort_order' => 2,
+        ]);
+
+        $this->get(route('team'))
+            ->assertOk()
+            ->assertSee('<title>Our team | ZAFFICO</title>', false)
+            ->assertSee('id="board"', false)
+            ->assertSee('id="management"', false)
+            ->assertSeeInOrder(['Ada Board', 'Later Director'])
+            ->assertSee($director->name)
+            ->assertSee('Board Chairperson')
+            ->assertSee('Read biography')
+            ->assertSee('Ada leads the board.')
+            ->assertDontSee('Hidden Director');
+    }
+
+    public function test_team_page_handles_an_empty_roster(): void
+    {
+        $this->get(route('team'))
+            ->assertOk()
+            ->assertSee('Team profiles are being prepared')
+            ->assertDontSee('id="board"', false)
+            ->assertDontSee('The Board provides strategic direction');
+    }
+
     public function test_configured_social_links_are_shown(): void
     {
         config(['zaffico.social.facebook' => 'https://www.facebook.com/zaffico']);
@@ -126,7 +173,6 @@ class PublicSiteTest extends TestCase
             ['/about', 'About us'],
             ['/news', 'News'],
             ['/gallery', 'Gallery'],
-            ['/team', 'Our team'],
             ['/downloads', 'Downloads'],
             ['/contact', 'Contact us'],
         ];

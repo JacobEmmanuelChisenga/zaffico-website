@@ -13,7 +13,7 @@ enum TeamGroup: string implements HasLabel
     {
         return match ($this) {
             self::Board => 'Board of Directors',
-            self::Management => 'Management',
+            self::Management => 'Management Team',
         };
     }
 }

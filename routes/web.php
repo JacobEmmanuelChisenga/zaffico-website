@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\TeamController;
 use App\Models\GalleryAlbum;
 use App\Models\NewsPost;
 use Illuminate\Support\Facades\Route;
@@ -8,12 +9,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', HomeController::class)->name('home');
 
 Route::view('/about/background', 'pages.about.background')->name('about.background');
+Route::get('/team', TeamController::class)->name('team');
 
-// Phase 4 placeholders: each page is built properly in Phase 5.
+// Placeholders: each page is built properly as content is confirmed.
 Route::view('/about', 'pages.placeholder', ['title' => 'About us'])->name('about');
 Route::view('/news', 'pages.placeholder', ['title' => 'News'])->name('news.index');
 Route::view('/gallery', 'pages.placeholder', ['title' => 'Gallery'])->name('gallery.index');
-Route::view('/team', 'pages.placeholder', ['title' => 'Our team'])->name('team');
 Route::view('/downloads', 'pages.placeholder', ['title' => 'Downloads'])->name('downloads');
 Route::view('/contact', 'pages.placeholder', ['title' => 'Contact us'])->name('contact');
 
