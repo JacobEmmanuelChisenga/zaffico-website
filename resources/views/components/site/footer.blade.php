@@ -3,7 +3,7 @@
     $aboutLinks = [
         'Background' => route('about').'#background',
         'Corporate Governance' => route('about').'#corporate-governance',
-        'Corporate Values' => route('about').'#values',
+        'Corporate Values' => route('about').'#philosophy',
         'CSR' => route('about').'#csr',
         'Governance' => route('about').'#governance',
         'Health and Safety' => route('about').'#health-and-safety',

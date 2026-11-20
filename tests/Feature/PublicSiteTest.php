@@ -70,6 +70,17 @@ class PublicSiteTest extends TestCase
             ->assertDontSee('ZAFFICO on Facebook');
     }
 
+    public function test_about_dropdown_links_to_each_section(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('aria-controls="about-menu"', false)
+            ->assertSee('href="'.route('about').'#background"', false)
+            ->assertSee('href="'.route('about').'#directors-message"', false)
+            ->assertSee('href="'.route('team').'#board"', false)
+            ->assertSee('href="'.route('team').'#management"', false);
+    }
+
     public function test_configured_social_links_are_shown(): void
     {
         config(['zaffico.social.facebook' => 'https://www.facebook.com/zaffico']);

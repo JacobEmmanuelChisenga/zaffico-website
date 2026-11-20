@@ -42,7 +42,8 @@ These are defined once in `resources/css/app.css` or as Blade components, and re
 | Component | Where | Description |
 | --- | --- | --- |
 | Contact bar | `components/site/top-bar.blade.php` | Thin dark green bar above the header with phone, email and address (as on the current site), plus social media links once added. On phones only the phone and "Email us" show. It scrolls away; the header below it stays. |
-| Header | `components/site/header.blade.php` | White, sticks to the top when scrolling. Tree icon and "ZAFFICO", main menu, green "Contact us" button. On phones the menu collapses behind a menu button. |
+| Header | `components/site/header.blade.php` | White, sticks to the top when scrolling. Tree icon and "ZAFFICO", main menu (Home, About, News, Gallery, Downloads), green "Contact us" button. On phones the menu collapses behind a menu button. |
+| About dropdown | `components/site/header.blade.php`, items in `config/zaffico.php` (`about_menu`) | Hovering or clicking "About" opens a panel of six links, each with an icon and one-line description: About Us, Our Background, Corporate Philosophy, Director's Message, Board Members, Management Team. Works with the keyboard (Enter opens, Escape closes). On phones it is an expandable list inside the menu. |
 | Footer | `components/site/footer.blade.php` | Dark green, with the same wording as the current site's footer: tree logo with company name and "Timber is Our Business", vision, mission, social media icons (hidden until URLs are added), "About us" links, the list of plantations, contact details, copyright. |
 | Page banner | `components/site/page-header.blade.php` | Green band at the top of every inner page with breadcrumb, page title and optional introduction. |
 | News card | `components/site/news-card.blade.php` | Cover image, date, title, excerpt, "Read more". The whole card is clickable. |
@@ -94,21 +95,28 @@ A row of key figures (for example hectares planted or poles treated) can be adde
 
 ### About us
 
-The About page text is fixed (not edited in the CMS) and will be provided by ZAFFICO.
+The About page text is fixed (not edited in the CMS) and will be provided by ZAFFICO. Its sections match the "About" dropdown in the main menu; each dropdown item jumps to its section (shown in brackets).
 
 ```
 | PAGE BANNER: About us                                        |
+|  Jump to: About Us | Background | Philosophy | Message       |
 +--------------------------------------------------------------+
-|  Who we are (2 to 3 paragraphs)      [ photo ]               |
+|  ABOUT US (#overview)                                        |
+|  Subsidiary of IDC Zambia, what we do       [ photo ]        |
+|  [ Vision ]        [ Mission ]                               |
 +--------------------------------------------------------------+
-|  [ Vision ]        [ Mission ]        [ Core values ]        |
+|  OUR BACKGROUND (#background)                                |
+|  Incorporated September 1982 ... timeline of key years:      |
+|  1982 incorporated ---- 2020 listed on LuSE ---- today       |
 +--------------------------------------------------------------+
-|  Our history: short timeline of key years (optional)         |
+|  CORPORATE PHILOSOPHY (#philosophy)                          |
+|  [ value ]   [ value ]   [ value ]   [ value ]               |
 +--------------------------------------------------------------+
-|  What we do: the same four activity cards as the home page,  |
-|  each with a longer description                              |
+|  DIRECTOR'S MESSAGE (#directors-message)                     |
+|  [ photo ]   "Message text ..."                              |
+|              Name, title                                     |
 +--------------------------------------------------------------+
-|  Meet our leadership ->  (link to Team)                      |
+|  Meet our Board and Management ->  (link to Team)            |
 +--------------------------------------------------------------+
 ```
 
@@ -175,12 +183,12 @@ The About page text is fixed (not edited in the CMS) and will be provided by ZAF
 ```
 | PAGE BANNER: Our team                                        |
 +--------------------------------------------------------------+
-|  BOARD OF DIRECTORS                                          |
+|  BOARD OF DIRECTORS (#board)                                 |
 |  [photo]        [photo]        [photo]        [photo]        |
 |  Name           Name           Name           Name           |
 |  Position       Position       Position       Position       |
 +--------------------------------------------------------------+
-|  MANAGEMENT                                                  |
+|  MANAGEMENT TEAM (#management)                               |
 |  [photo]        [photo]        [photo]        [photo]        |
 |  Name, Position ...                                          |
 +--------------------------------------------------------------+
