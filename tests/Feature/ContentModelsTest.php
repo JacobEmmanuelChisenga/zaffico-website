@@ -138,7 +138,9 @@ class ContentModelsTest extends TestCase
         $this->assertSame(12, NewsPost::published()->count());
         $this->assertSame(3, GalleryAlbum::count());
         $this->assertSame(21, GalleryItem::count());
-        $this->assertSame(10, TeamMember::count());
+        $this->assertSame(8, TeamMember::count());
+        $this->assertSame(8, TeamMember::where('group', 'board')->count());
+        $this->assertTrue(TeamMember::where('name', 'Dr. Alvert Namasamu Ng\'andu')->exists());
         $this->assertSame(4, Document::count());
         $this->assertTrue(Document::all()->every(fn (Document $document) => $document->file_size > 0));
     }
