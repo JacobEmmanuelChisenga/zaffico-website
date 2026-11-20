@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 
+Route::view('/about/background', 'pages.about.background')->name('about.background');
+
 // Phase 4 placeholders: each page is built properly in Phase 5.
 Route::view('/about', 'pages.placeholder', ['title' => 'About us'])->name('about');
 Route::view('/news', 'pages.placeholder', ['title' => 'News'])->name('news.index');

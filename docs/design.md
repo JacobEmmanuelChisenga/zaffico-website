@@ -93,21 +93,41 @@ Every page uses the same header and footer. The wireframes below show the conten
 
 A row of key figures (for example hectares planted or poles treated) can be added under the hero once ZAFFICO provides verified numbers.
 
+### Our Background (built)
+
+A separate page at `/about/background`, reached from "Our Background" in the About dropdown and "Background" in the footer. Static content maintained by developers in `resources/views/pages/about/background.blade.php`; images are in `public/images/background/`.
+
+```
+| PAGE BANNER: Our Background  (breadcrumb: Home / About us /) |
++--------------------------------------------------------------+
+|  WHO WE ARE                     [1982      ] [50,000 ha ]    |
+|  Zambia's largest forestry      [140,000   ] [LuSE      ]    |
+|  company. Intro paragraph       (key facts)                  |
++--------------------------------------------------------------+
+|  KEY MILESTONES (vertical line down the middle)              |
+|  Text: Listed on LuSE      (2020)   [ LuSE photo ]           |
+|  [ pole plant photo ]      (2017)   Text: Diversification    |
+|  Text: New plantations     (2017)   [ planting photo ]       |
+|  [ aerial photo ]          (2014)   Text: Acreage            |
+|  Text: Incorporated        (1982)   [ original logo ]        |
++--------------------------------------------------------------+
+|  CONTINUE EXPLORING: cards linking to the other About items  |
++--------------------------------------------------------------+
+```
+
+On phones the line moves to the left edge and each milestone shows its photo above the text.
+
 ### About us
 
-The About page text is fixed (not edited in the CMS) and will be provided by ZAFFICO. Its sections match the "About" dropdown in the main menu; each dropdown item jumps to its section (shown in brackets).
+The About page text is fixed (not edited in the CMS) and will be provided by ZAFFICO. Our Background is a separate page (see above). The remaining sections match the "About" dropdown; each dropdown item jumps to its section (shown in brackets).
 
 ```
 | PAGE BANNER: About us                                        |
-|  Jump to: About Us | Background | Philosophy | Message       |
+|  Jump to: About Us | Philosophy | Message                    |
 +--------------------------------------------------------------+
 |  ABOUT US (#overview)                                        |
 |  Subsidiary of IDC Zambia, what we do       [ photo ]        |
 |  [ Vision ]        [ Mission ]                               |
-+--------------------------------------------------------------+
-|  OUR BACKGROUND (#background)                                |
-|  Incorporated September 1982 ... timeline of key years:      |
-|  1982 incorporated ---- 2020 listed on LuSE ---- today       |
 +--------------------------------------------------------------+
 |  CORPORATE PHILOSOPHY (#philosophy)                          |
 |  [ value ]   [ value ]   [ value ]   [ value ]               |
@@ -117,6 +137,7 @@ The About page text is fixed (not edited in the CMS) and will be provided by ZAF
 |              Name, title                                     |
 +--------------------------------------------------------------+
 |  Meet our Board and Management ->  (link to Team)            |
+|  Read our Background ->  (link to /about/background)         |
 +--------------------------------------------------------------+
 ```
 

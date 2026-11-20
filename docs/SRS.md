@@ -146,7 +146,7 @@ Priorities: **High** = must have for launch, **Medium** = should have, **Low** =
 
 | ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-STAT-01 | The About page shall present company background, vision, mission, and core values. | High |
+| FR-STAT-01 | The About section shall present company background (a dedicated Background page), vision, mission, and core values. | High |
 | FR-STAT-02 | The Contact page shall show the physical address, phone numbers, email addresses, and an embedded map. | High |
 | FR-STAT-03 | Static page content is maintained by developers in version 1.0, not through the CMS. | High |
 

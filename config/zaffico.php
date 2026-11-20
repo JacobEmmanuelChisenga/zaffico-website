@@ -21,7 +21,7 @@ return [
     // Items in the "About" dropdown of the main menu. Each links to a section (anchor) of a page.
     'about_menu' => [
         ['title' => 'About Us', 'text' => 'A subsidiary of the Industrial Development Corporation Zambia.', 'icon' => 'info', 'route' => 'about', 'anchor' => 'overview'],
-        ['title' => 'Our Background', 'text' => 'Incorporated in September 1982 under the Companies Act of Zambia.', 'icon' => 'clock', 'route' => 'about', 'anchor' => 'background'],
+        ['title' => 'Our Background', 'text' => 'Incorporated in September 1982 under the Companies Act of Zambia.', 'icon' => 'clock', 'route' => 'about.background', 'anchor' => null],
         ['title' => 'Corporate Philosophy', 'text' => 'The values and ethos that guide our Board, Management and Staff.', 'icon' => 'star', 'route' => 'about', 'anchor' => 'philosophy'],
         ['title' => 'Director\'s Message', 'text' => 'Listed on the Lusaka Securities Exchange since February 2020.', 'icon' => 'chat', 'route' => 'about', 'anchor' => 'directors-message'],
         ['title' => 'Board Members', 'text' => 'Meet our Board of Directors.', 'icon' => 'users', 'route' => 'team', 'anchor' => 'board'],

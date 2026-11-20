@@ -1,7 +1,7 @@
 @php
     $contact = config('zaffico.contact');
     $aboutLinks = [
-        'Background' => route('about').'#background',
+        'Background' => route('about.background'),
         'Corporate Governance' => route('about').'#corporate-governance',
         'Corporate Values' => route('about').'#philosophy',
         'CSR' => route('about').'#csr',

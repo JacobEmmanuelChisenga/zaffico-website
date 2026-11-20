@@ -75,10 +75,30 @@ class PublicSiteTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('aria-controls="about-menu"', false)
-            ->assertSee('href="'.route('about').'#background"', false)
             ->assertSee('href="'.route('about').'#directors-message"', false)
             ->assertSee('href="'.route('team').'#board"', false)
             ->assertSee('href="'.route('team').'#management"', false);
+    }
+
+    public function test_background_page_shows_the_company_history(): void
+    {
+        $this->get(route('about.background'))
+            ->assertOk()
+            ->assertSee('<title>Our Background | ZAFFICO</title>', false)
+            ->assertSeeInOrder(['Listed on the Lusaka Securities Exchange', 'Diversification', 'Establishing New Plantations', 'Acreage', 'Incorporated'])
+            ->assertSee('Companies Act Cap 388')
+            ->assertSee('images/background/luse-listing.jpg');
+
+        foreach (['luse-listing.jpg', 'diversification.jpg', 'new-plantations.jpg', 'acreage.jpg', 'zaffico-original-logo.png'] as $image) {
+            $this->assertFileExists(public_path('images/background/'.$image));
+        }
+    }
+
+    public function test_menus_link_to_the_background_page(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('href="'.route('about.background').'"', false);
     }
 
     public function test_configured_social_links_are_shown(): void

@@ -7,7 +7,7 @@
     $aboutItems = collect(config('zaffico.about_menu'))->map(fn ($item) => $item + [
         'url' => route($item['route']).($item['anchor'] ? '#'.$item['anchor'] : ''),
     ]);
-    $aboutActive = request()->routeIs('about', 'team');
+    $aboutActive = request()->routeIs('about', 'about.*', 'team');
 
     $desktopLink = fn (bool $active) => 'rounded-full px-4 py-2 text-sm font-medium transition-colors '
         .($active ? 'bg-brand-green-50 text-brand-green' : 'text-stone-600 hover:text-brand-green');
