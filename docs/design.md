@@ -41,6 +41,7 @@ These are defined once in `resources/css/app.css` or as Blade components, and re
 
 | Component | Where | Description |
 | --- | --- | --- |
+| Contact bar | `components/site/top-bar.blade.php` | Thin dark green bar above the header with phone, email and address (as on the current site), plus social media links once added. On phones only the phone and "Email us" show. It scrolls away; the header below it stays. |
 | Header | `components/site/header.blade.php` | White, sticks to the top when scrolling. Tree icon and "ZAFFICO", main menu, green "Contact us" button. On phones the menu collapses behind a menu button. |
 | Footer | `components/site/footer.blade.php` | Dark green. Company summary, quick links, contact details, social media links (hidden until URLs are added), copyright. |
 | Page banner | `components/site/page-header.blade.php` | Green band at the top of every inner page with breadcrumb, page title and optional introduction. |

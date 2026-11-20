@@ -34,6 +34,7 @@
             Skip to content
         </a>
 
+        <x-site.top-bar />
         <x-site.header />
 
         <main id="main" class="flex-1">

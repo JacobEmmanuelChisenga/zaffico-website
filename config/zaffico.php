@@ -26,13 +26,13 @@ return [
         .'continue to provide jobs, materials and a healthy environment for generations to come.',
 
     'contact' => [
-        // PLACEHOLDER: confirm all contact details.
-        'address' => ['ZAFFICO Head Office', 'Ndola', 'Copperbelt Province, Zambia'],
-        'phone' => '+260 000 000 000',
-        'email' => 'info@example.com',
+        'address' => ['P.O Box 71566', 'Dola Hill, Ndola', 'Zambia'],
+        'phone' => '+260 212 628300',
+        'email' => 'info@zaffico.co.zm',
+        // PLACEHOLDER: confirm office hours.
         'hours' => 'Monday to Friday, 08:00 to 17:00',
         // PLACEHOLDER: replace with the Google Maps embed URL for the head office.
-        'map_embed_url' => 'https://www.google.com/maps?q=Ndola,Zambia&output=embed',
+        'map_embed_url' => 'https://www.google.com/maps?q=Dola+Hill,Ndola,Zambia&output=embed',
     ],
 
     // PLACEHOLDER: add the official social media page URLs; empty entries are hidden.
