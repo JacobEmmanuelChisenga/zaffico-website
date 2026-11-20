@@ -6,6 +6,10 @@
 | --- | --- |
 | `public/images/brand/zaffico-logo.jpg` | Full logo (tree and wordmark, stacked). Header, login page, documents. |
 | `public/images/brand/zaffico-icon.png` | Tree only, 512 x 512. Browser tab icon (favicon) and small spaces. |
+| `public/images/brand/zaffico-icon-gold.png` | Tree in brand gold on a transparent background. Website header, footer, hero and image placeholders. |
+| `public/images/brand/zaffico-icon-white.png` | Tree in white on a transparent background. Faint decoration on green page banners. |
+
+The gold and white versions were generated from `zaffico-icon.png` by turning the white background transparent. Replace them when ZAFFICO supplies official transparent files.
 
 Reference them in Blade with `asset('images/brand/zaffico-logo.jpg')`. These files are part of the code and committed to Git; they are not uploaded through the CMS.
 
@@ -34,3 +38,5 @@ Websites use the hex/RGB values. The CMYK values are for print only.
 
 - White text on brand green has a contrast ratio of about 5.6:1, which passes WCAG AA for all text sizes.
 - Brand gold on white is about 2.6:1, which is too low for body text. Use gold for decoration, large headings, or icons, not for paragraphs or small links.
+- For small gold text on white (such as the labels above section titles), use the darker `brand-gold-700` (`#6F6730`, about 5.7:1).
+- Brand gold on the dark green (`brand-green-900`) is about 5.4:1, so gold text is fine in the footer and hero.

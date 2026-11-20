@@ -1,0 +1,92 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\GalleryAlbum;
+use App\Models\NewsPost;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\TestCase;
+
+class PublicSiteTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->withoutVite();
+    }
+
+    public function test_home_page_renders_without_content(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee(config('zaffico.tagline'))
+            ->assertSee('News articles will appear here soon.')
+            ->assertDontSee('Our work in pictures');
+    }
+
+    public function test_home_page_shows_only_the_three_latest_published_posts(): void
+    {
+        $oldest = NewsPost::factory()->create(['title' => 'Oldest post', 'published_at' => now()->subDays(10)]);
+        NewsPost::factory()->create(['title' => 'Recent post one', 'published_at' => now()->subDays(3)]);
+        NewsPost::factory()->create(['title' => 'Recent post two', 'published_at' => now()->subDays(2)]);
+        NewsPost::factory()->create(['title' => 'Recent post three', 'published_at' => now()->subDay()]);
+        NewsPost::factory()->draft()->create(['title' => 'Draft post']);
+        NewsPost::factory()->scheduled()->create(['title' => 'Scheduled post']);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSeeInOrder(['Recent post three', 'Recent post two', 'Recent post one'])
+            ->assertDontSee($oldest->title)
+            ->assertDontSee('Draft post')
+            ->assertDontSee('Scheduled post');
+    }
+
+    public function test_home_page_shows_published_albums_with_a_cover(): void
+    {
+        GalleryAlbum::factory()->create(['title' => 'Visible album', 'cover_image' => 'gallery/covers/a.jpg']);
+        GalleryAlbum::factory()->create(['title' => 'Album without cover', 'cover_image' => null]);
+        GalleryAlbum::factory()->unpublished()->create(['title' => 'Hidden album', 'cover_image' => 'gallery/covers/b.jpg']);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Our work in pictures')
+            ->assertSee('Visible album')
+            ->assertDontSee('Album without cover')
+            ->assertDontSee('Hidden album');
+    }
+
+    #[DataProvider('placeholderPages')]
+    public function test_placeholder_pages_render(string $uri, string $title): void
+    {
+        $this->get($uri)
+            ->assertOk()
+            ->assertSee("<title>{$title} | ZAFFICO</title>", false);
+    }
+
+    public static function placeholderPages(): array
+    {
+        return [
+            ['/about', 'About us'],
+            ['/news', 'News'],
+            ['/gallery', 'Gallery'],
+            ['/team', 'Our team'],
+            ['/downloads', 'Downloads'],
+            ['/contact', 'Contact us'],
+        ];
+    }
+
+    public function test_unpublished_news_and_albums_are_not_found(): void
+    {
+        $published = NewsPost::factory()->create();
+        $draft = NewsPost::factory()->draft()->create();
+        $hiddenAlbum = GalleryAlbum::factory()->unpublished()->create();
+
+        $this->get(route('news.show', $published->slug))->assertOk();
+        $this->get(route('news.show', $draft->slug))->assertNotFound();
+        $this->get(route('gallery.show', $hiddenAlbum->slug))->assertNotFound();
+    }
+}

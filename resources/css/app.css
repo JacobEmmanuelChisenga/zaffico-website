@@ -6,8 +6,92 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Outfit', var(--font-sans);
 
     /* ZAFFICO brand colours (see docs/brand.md) */
     --color-brand-gold: #afa34e;
     --color-brand-green: #586f3d;
+
+    /* Tints and shades derived from the brand colours */
+    --color-brand-green-50: #f3f6ef;
+    --color-brand-green-100: #e3ead9;
+    --color-brand-green-700: #475a31;
+    --color-brand-green-800: #364526;
+    --color-brand-green-900: #26301b;
+    --color-brand-gold-50: #f8f6ea;
+    --color-brand-gold-100: #efebcc;
+    --color-brand-gold-600: #8f853d;
+    --color-brand-gold-700: #6f6730;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-white font-sans text-stone-700 antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-display text-stone-900;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-brand-gold;
+    }
+}
+
+@layer components {
+    .container-site {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .section {
+        @apply py-16 sm:py-20 lg:py-24;
+    }
+
+    .eyebrow {
+        @apply text-sm font-semibold tracking-widest text-brand-gold-700 uppercase;
+    }
+
+    .section-title {
+        @apply mt-2 text-3xl font-semibold tracking-tight sm:text-4xl;
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors duration-200;
+    }
+
+    /* Combine with .btn, e.g. class="btn btn-primary" */
+    .btn-primary {
+        @apply bg-brand-green text-white hover:bg-brand-green-700;
+    }
+
+    .btn-gold {
+        @apply bg-brand-gold text-brand-green-900 hover:bg-brand-gold-100;
+    }
+
+    .btn-outline-light {
+        @apply border border-white/40 text-white hover:border-white hover:bg-white/10;
+    }
+
+    .btn-outline {
+        @apply border border-brand-green/30 text-brand-green hover:border-brand-green hover:bg-brand-green-50;
+    }
+
+    .link-arrow {
+        @apply inline-flex items-center gap-1.5 text-sm font-semibold text-brand-green hover:text-brand-green-700;
+    }
+
+    .card {
+        @apply overflow-hidden rounded-2xl border border-stone-200 bg-white transition-shadow duration-200 hover:shadow-lg;
+    }
+
+    .image-placeholder {
+        @apply bg-brand-green-100 bg-[url('/images/brand/zaffico-icon-gold.png')] bg-size-[40%] bg-center bg-no-repeat;
+    }
 }
