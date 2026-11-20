@@ -74,29 +74,100 @@ class ContentSeeder extends Seeder
 
     private function seedTeam(): void
     {
-        $team = [
-            TeamGroup::Board->value => [
-                'Board Chairperson', 'Vice Board Chairperson', 'Board Member', 'Board Member', 'Board Member',
+        TeamMember::query()->delete();
+
+        // Real Board of Directors. Photos live in public/images/boardmembers/ and are
+        // copied into storage so admins can replace them later through the CMS.
+        // Management Team will be added when ZAFFICO confirms those profiles.
+        $board = [
+            [
+                'name' => 'Dr. Alvert Namasamu Ng\'andu',
+                'position' => 'Independent Non-Executive Director and Chairperson of the Board of Directors',
+                'photo' => 'Dr.-Alvert-N.-Ngandu-scaled-1-400x400.jpg',
+                'bio' => "Dr. Ng'andu holds a PhD in Dynamics from the University of Nottingham, United Kingdom; an MSc in Automobile Product Engineering from the Cranfield Institute of Technology, United Kingdom; and a B.Eng. in Mechanical Engineering from the University of Zambia.\n\n"
+                    ."He has served as Executive Director at the Zambia Centre for Accountancy Studies (ZCAS), where he was also the inaugural Vice Chancellor of ZCAS University. He is currently Vice Chancellor of Eden University and Chairman of the National Space Science Programme Technical Steering Committee.\n\n"
+                    .'Dr. Ng\'andu is a qualified Court-Annexed Mediator with training in Arbitration. He has served on boards of national significance including the ZESCO Board of Directors (past Chairman), the University of Zambia Council, the Zambia Standards Council, the Engineers\' Registration Board and the ZAMREN Board of Directors.',
             ],
-            TeamGroup::Management->value => [
-                'Managing Director', 'Director - Finance', 'Director - Plantations',
-                'Director - Marketing and Sales', 'Company Secretary',
+            [
+                'name' => 'Prof. Felix Kanungwe Kalaba',
+                'position' => 'Independent Non-Executive Director and Chairperson of the Operations Committee of the Board of Directors',
+                'photo' => 'Prof.-Felix-K.-Kalaba-scaled-1-400x400.jpg',
+                'bio' => "Prof. Kalaba holds a Bachelor of Science Degree in Forestry from Copperbelt University, a Master of Science Degree in Forest Science from Stellenbosch University, and a PhD in Environment from the University of Leeds, United Kingdom.\n\n"
+                    ."He is Dean of the School of Natural Resources at Copperbelt University and has over 19 years' experience in the forestry and environment sector, leading research in forestry, biodiversity and climate change.\n\n"
+                    .'Prof. Kalaba was awarded the Environment and Climate Change Award for leadership in research in 2021. He was a Lead Author for the Intergovernmental Panel on Climate Change (IPCC) Sixth Assessment Report (Working Group II) and is Board Chairperson of the African Research Impact Network (ARIN).',
+            ],
+            [
+                'name' => 'Peter Mutale Kang\'ombe',
+                'position' => 'Independent Non-Executive Director and Chairperson of the Audit and Risk Management Committee of the Board of Directors',
+                'photo' => 'Peter-M.-Kangombe-scaled-1-400x400.jpg',
+                'bio' => "Peter has over 30 years of professional experience in financial management, auditing, tax planning, accounting, project management, business advisory and insolvency in Zambia and the United Kingdom.\n\n"
+                    ."He is a Fellow of the Association of Chartered Certified Accountants (ACCA, United Kingdom) and of the Zambia Institute of Chartered Accountants (ZICA), and holds a Bachelor of Science degree from the University of Zambia.\n\n"
+                    .'He has completed LuSE and Securities and Exchange Commission requirements as a securities broker and registered representative. He is an Accredited Insolvency Practitioner and Court-Annexed Mediator in Zambia, and runs PMK Investment Management Limited and Equisolve Advisory Services.',
+            ],
+            [
+                'name' => 'Mwema K. Litana',
+                'position' => 'Independent Non-Executive Director and Chairperson of the Finance Committee of the Board of Directors',
+                'photo' => 'Mwema-K.-Litana-scaled-1-400x400.jpg',
+                'bio' => "Mwema is an entrepreneur and a Business-to-Consumer (B2C) and retention specialist, with over 20 years' experience in financial services and project management in the United Kingdom and Zambia.\n\n"
+                    ."She holds a Bachelor of Arts with Honours Degree in International Studies and Economics from the University of Birmingham, and a Diploma in Business Studies from Dudley College. Her career began at HSBC in the UK, followed by senior roles at Lloyds Banking Group and as Head of Retail Products at United Bank for Africa, Zambia.\n\n"
+                    .'She founded Kubamba Red Hot Chillis, a value-chain agribusiness, and serves as Executive Director at Dilients Limited. She is also Vice President of the Go Forward Association, supporting women and youths in mining and agricultural co-operatives.',
+            ],
+            [
+                'name' => 'Chanda Mutoni',
+                'position' => 'Independent Non-Executive Director and Chairperson of the Business Development Committee of the Board of Directors',
+                'photo' => 'Chanda-Mutoni-scaled-1-400x400.jpg',
+                'bio' => "Chanda is a highly experienced financial services professional with over 17 years in the industry. He served as Managing Director of Stockbrokers Zambia Limited and is now an independent capital markets consultant.\n\n"
+                    ."He holds a Bachelor of Commerce degree from the University of Cape Town, South Africa, and has advised clients ranging from Zambian entrepreneurs to large corporates across a broad spectrum of sectors.\n\n"
+                    .'He is Co-Founder of eNgoma Solutions Limited, a Zambian social-impact technology company, and serves on the Advisory Board of Kalene Hill Partners Limited.',
+            ],
+            [
+                'name' => 'Lekani Banda',
+                'position' => 'Non-Executive Director',
+                'photo' => 'Lekani-Banda-1-400x400.jpg',
+                'bio' => "Lekani is a proven and seasoned business leader and executive with over 22 years of work experience, including more than 13 years in management roles.\n\n"
+                    .'He holds a Bachelor\'s Degree in Accountancy, a professional qualification under the Association of Chartered Certified Accountants (ACCA), and a Master of Business Administration from Heriot-Watt University, Edinburgh, Scotland. He is a Fellow of ACCA and of the Zambia Institute of Chartered Accountants (ZICA).',
+            ],
+            [
+                'name' => 'Matete Sichizya',
+                'position' => 'Non-Executive Director',
+                'photo' => 'Matete-Sichizya-1-400x400.jpg',
+                'bio' => "Matete is a Chartered Accountant by profession with over 20 years' work experience spanning tax administration, insurance, pensions and financial services.\n\n"
+                    .'He holds an MSc, is a Fellow of the Association of Chartered Certified Accountants (FCCA), and holds a Bachelor of Accountancy. He has hands-on experience in strategic management, financial management, administration, project management, change management and enterprise risk management.',
+            ],
+            [
+                'name' => 'Mundia Mundia',
+                'position' => 'Managing Director',
+                'photo' => 'MD-Zaffico-51-scaled-1-400x400.jpg',
+                'bio' => "Mundia is a senior executive with over 20 years' experience in the private and public sectors.\n\n"
+                    .'He holds a Bachelor\'s Degree in Accounting from Copperbelt University and a Master\'s in Business Administration from Heriot-Watt University, Edinburgh, Scotland.',
             ],
         ];
 
-        foreach ($team as $group => $positions) {
-            foreach ($positions as $order => $position) {
-                $name = fake()->name();
-
-                TeamMember::factory()->create([
-                    'name' => $name,
-                    'position' => $position,
-                    'group' => $group,
-                    'photo' => $this->placeholderImage('team', $name, 600, 600),
-                    'sort_order' => $order,
-                ]);
-            }
+        foreach ($board as $order => $member) {
+            TeamMember::create([
+                'name' => $member['name'],
+                'position' => $member['position'],
+                'group' => TeamGroup::Board,
+                'photo' => $this->copyPublicImage('images/boardmembers/'.$member['photo'], 'team'),
+                'bio' => $member['bio'],
+                'sort_order' => $order,
+                'is_active' => true,
+            ]);
         }
+    }
+
+    private function copyPublicImage(string $relativePublicPath, string $directory): string
+    {
+        $source = public_path($relativePublicPath);
+
+        if (! is_file($source)) {
+            throw new \RuntimeException("Missing board photo: {$relativePublicPath}");
+        }
+
+        $path = $directory.'/'.basename($relativePublicPath);
+        Storage::disk('public')->put($path, file_get_contents($source));
+
+        return $path;
     }
 
     private function seedDocuments(): void
