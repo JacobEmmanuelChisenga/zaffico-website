@@ -13,7 +13,7 @@ If you cannot log in, contact the ICT department (Super Admin).
 
 ## 2. The dashboard
 
-After logging in you see the dashboard. It shows how many news articles, products, albums, team members, and documents are on the website, plus recently updated news.
+After logging in you see the dashboard. It shows how many news articles, albums, team members, and documents are on the website, plus recently updated news.
 
 The menu on the left takes you to each content section.
 
@@ -44,20 +44,7 @@ Every section works the same way:
    - To schedule it, turn **Published** on and set a future **Publish date**. The article appears automatically on that date.
 7. Click **Create**.
 
-## 5. Products
-
-**Categories first:** go to **Product Categories** and create the categories you need (for example *Poles*, *Timber*, *Seedlings*). A category cannot be deleted while it still has products.
-
-**Adding a product:**
-
-1. Go to **Products**, then click **New**.
-2. Choose a **Category**, then enter **Name**, **Summary**, and **Description**.
-3. Upload an **Image**.
-4. Turn on **Featured** to show the product on the home page.
-5. Turn off **Active** to hide a product without deleting it.
-6. Click **Create**.
-
-## 6. Gallery
+## 5. Gallery
 
 1. Go to **Gallery**, then click **New** to create an album.
 2. Enter a **Title** and **Description**, and upload a **Cover image**.
@@ -70,7 +57,7 @@ Every section works the same way:
 
 Deleting an album also deletes all of its photos.
 
-## 7. Team
+## 6. Team
 
 1. Go to **Team Members**, then click **New**.
 2. Enter **Name** and **Position**, then choose the **Group** (*Board* or *Management*).
@@ -79,7 +66,7 @@ Deleting an album also deletes all of its photos.
 5. Click **Create**.
 6. Use **Reorder** to set the order people appear in on the website (for example, the Board Chairperson first).
 
-## 8. Documents (Downloads)
+## 7. Documents (Downloads)
 
 1. Go to **Documents**, then click **New**.
 2. Enter a **Title** and choose a **Category** (*Annual Report*, *Policy*, *Brochure*, *Other*).
@@ -89,7 +76,7 @@ Deleting an album also deletes all of its photos.
 
 To replace a document, edit it and upload the new file. The old file is removed automatically.
 
-## 9. Managing admin users (Super Admins only)
+## 8. Managing admin users (Super Admins only)
 
 1. Go to **Users**, then click **New**.
 2. Enter the person's **Name**, **Email**, and a temporary **Password**.
@@ -98,7 +85,7 @@ To replace a document, edit it and upload the new file. The old file is removed 
 
 To remove someone's access, edit the user and turn off **Admin**, or delete the user.
 
-## 10. Good practice
+## 9. Good practice
 
 - Check how your content looks on the public website after publishing.
 - Keep titles short and clear.

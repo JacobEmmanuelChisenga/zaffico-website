@@ -53,7 +53,7 @@ resources/
     layouts/app.blade.php
     components/         # Header, footer, cards, etc.
     pages/              # home, about, contact
-    news/ products/ gallery/ team/ downloads/
+    news/ gallery/ team/ downloads/
 routes/web.php
 docs/                   # This documentation
 ```
@@ -67,8 +67,6 @@ docs/                   # This documentation
 | GET | `/contact` | route view | `pages.contact` |
 | GET | `/news` | `NewsController@index` | `news.index` |
 | GET | `/news/{newsPost:slug}` | `NewsController@show` | `news.show` |
-| GET | `/products` | `ProductController@index` (`?category=slug`) | `products.index` |
-| GET | `/products/{product:slug}` | `ProductController@show` | `products.show` |
 | GET | `/gallery` | `GalleryController@index` | `gallery.index` |
 | GET | `/gallery/{galleryAlbum:slug}` | `GalleryController@show` | `gallery.show` |
 | GET | `/team` | `TeamController@index` | `team.index` |
@@ -105,29 +103,7 @@ All tables also have `id` (bigint primary key) and `created_at` / `updated_at` t
 
 **Visible publicly when** `is_published = true` and `published_at <= now()`.
 
-### 4.3 `product_categories`
-
-| Column | Type | Rules |
-| --- | --- | --- |
-| name | string | required, unique |
-| slug | string | required, unique |
-| sort_order | integer | default 0 |
-
-### 4.4 `products`
-
-| Column | Type | Rules |
-| --- | --- | --- |
-| product_category_id | foreign key | required, restrict on delete |
-| name | string | required |
-| slug | string | required, unique |
-| summary | text | nullable, max 300 characters |
-| description | longText | nullable, rich text |
-| image | string | nullable (`products/`) |
-| is_featured | boolean | default `false` |
-| is_active | boolean | default `true` |
-| sort_order | integer | default 0 |
-
-### 4.5 `gallery_albums`
+### 4.3 `gallery_albums`
 
 | Column | Type | Rules |
 | --- | --- | --- |
@@ -137,7 +113,7 @@ All tables also have `id` (bigint primary key) and `created_at` / `updated_at` t
 | cover_image | string | nullable (`gallery/covers/`) |
 | is_published | boolean | default `true` |
 
-### 4.6 `gallery_items`
+### 4.4 `gallery_items`
 
 | Column | Type | Rules |
 | --- | --- | --- |
@@ -148,7 +124,7 @@ All tables also have `id` (bigint primary key) and `created_at` / `updated_at` t
 | caption | string | nullable |
 | sort_order | integer | default 0 |
 
-### 4.7 `team_members`
+### 4.5 `team_members`
 
 | Column | Type | Rules |
 | --- | --- | --- |
@@ -160,7 +136,7 @@ All tables also have `id` (bigint primary key) and `created_at` / `updated_at` t
 | sort_order | integer | default 0 |
 | is_active | boolean | default `true` |
 
-### 4.8 `documents`
+### 4.6 `documents`
 
 | Column | Type | Rules |
 | --- | --- | --- |
@@ -178,9 +154,7 @@ All tables also have `id` (bigint primary key) and `created_at` / `updated_at` t
   - `NewsPost::published()`: published and `published_at` reached
   - `Document::published()`: published and `published_at` empty or reached
   - `GalleryAlbum::published()`
-  - `Product::active()` (plus `featured()` for the home page)
-  - `TeamMember::active()`
-  - `Product`, `ProductCategory`, and `TeamMember` also have an `ordered()` scope (by `sort_order`, then name).
+  - `TeamMember::active()`, plus `ordered()` (by `sort_order`, then name)
 - **Slugs:** the `App\Models\Concerns\HasSlug` trait fills an empty slug from the title (or name) on save and appends `-2`, `-3`, and so on to keep it unique. Filament forms also validate uniqueness.
 - **Enums:** `TeamGroup`, `DocumentCategory`, and `GalleryItemType` are PHP backed enums cast on the models and used as Filament select options.
 - **File cleanup:** the `App\Models\Concerns\DeletesFiles` trait removes a model's files (listed in `fileAttributes()`) from the `public` disk when they are replaced or the record is deleted. Deleting a gallery album deletes its items through Eloquent so their images are removed too.

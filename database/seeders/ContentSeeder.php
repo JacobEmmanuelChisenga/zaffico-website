@@ -8,8 +8,6 @@ use App\Enums\TeamGroup;
 use App\Models\Document;
 use App\Models\GalleryAlbum;
 use App\Models\NewsPost;
-use App\Models\Product;
-use App\Models\ProductCategory;
 use App\Models\TeamMember;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
@@ -23,7 +21,7 @@ class ContentSeeder extends Seeder
     /**
      * @var list<string>
      */
-    private const UPLOAD_DIRECTORIES = ['news', 'products', 'gallery', 'team', 'documents'];
+    private const UPLOAD_DIRECTORIES = ['news', 'gallery', 'team', 'documents'];
 
     public function run(): void
     {
@@ -31,51 +29,10 @@ class ContentSeeder extends Seeder
             Storage::disk('public')->deleteDirectory($directory);
         }
 
-        $this->seedProducts();
         $this->seedNews();
         $this->seedGallery();
         $this->seedTeam();
         $this->seedDocuments();
-    }
-
-    private function seedProducts(): void
-    {
-        $catalogue = [
-            'Transmission Poles' => [
-                ['Treated Electricity Transmission Poles', true],
-                ['Telecommunication Poles', false],
-            ],
-            'Building and Fencing Poles' => [
-                ['Treated Fencing Poles', true],
-                ['Construction Poles', false],
-            ],
-            'Sawn Timber' => [
-                ['Pine Sawn Timber', true],
-                ['Eucalyptus Sawn Timber', false],
-            ],
-            'Seedlings' => [
-                ['Pine Seedlings', true],
-                ['Eucalyptus Seedlings', false],
-            ],
-        ];
-
-        $categoryOrder = 0;
-
-        foreach ($catalogue as $categoryName => $products) {
-            $category = ProductCategory::create([
-                'name' => $categoryName,
-                'sort_order' => $categoryOrder++,
-            ]);
-
-            foreach ($products as $productOrder => [$name, $featured]) {
-                Product::factory()->for($category, 'category')->create([
-                    'name' => $name,
-                    'image' => $this->placeholderImage('products', $name),
-                    'is_featured' => $featured,
-                    'sort_order' => $productOrder,
-                ]);
-            }
-        }
     }
 
     private function seedNews(): void

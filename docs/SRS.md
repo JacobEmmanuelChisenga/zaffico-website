@@ -4,7 +4,7 @@
 
 | Item | Detail |
 | --- | --- |
-| Document version | 1.0 (Draft) |
+| Document version | 1.1 (Draft) |
 | Date | 20 November 2026 |
 | Status | For review |
 | Prepared for | Zambia Forestry and Forest Industries Corporation Limited (ZAFFICO) |
@@ -15,6 +15,7 @@
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
 | 1.0 | 2026-11-20 | Development team | Initial draft |
+| 1.1 | 2026-11-20 | Development team | Removed the product catalogue; the site is informational only |
 
 ---
 
@@ -28,12 +29,12 @@ This document specifies the functional and non-functional requirements of the ZA
 
 The system has two parts in a single Laravel application:
 
-1. **Public website**: a website open to everyone that presents ZAFFICO, its products and services, news, a photo and video gallery, the board and management team, and downloadable documents.
+1. **Public website**: a website open to everyone that presents ZAFFICO and what it does, news, a photo and video gallery, the board and management team, and downloadable documents.
 2. **Admin CMS**: a password-protected panel at `/admin` where authorised ZAFFICO staff create, edit, publish, and delete website content without writing code.
 
-**In scope:** news and announcements, products and product categories, gallery albums (images and videos), team profiles, downloadable documents, admin user management, static About and Contact pages.
+**In scope:** news and announcements, gallery albums (images and videos), team profiles, downloadable documents, admin user management, static About and Contact pages.
 
-**Out of scope for version 1.0:** e-commerce or online payments, tender and procurement management, careers and job applications, editable static pages, homepage slider management, contact form storage, multi-language content, customer accounts on the public site. These can be added in later versions.
+**Out of scope for version 1.0:** a product catalogue, e-commerce or online payments (the site is informational; ZAFFICO's activities are described in static content), tender and procurement management, careers and job applications, editable static pages, homepage slider management, contact form storage, multi-language content, customer accounts on the public site. These can be added in later versions.
 
 ### 1.3 Definitions and abbreviations
 
@@ -81,7 +82,7 @@ flowchart LR
 
 - Present company information (About, Contact).
 - Publish and list news articles and announcements.
-- Showcase products and services grouped by category.
+- Describe ZAFFICO's main activities in static content.
 - Display photo and video gallery albums.
 - Show board and management team profiles.
 - Provide downloadable documents such as annual reports and policies.
@@ -111,7 +112,7 @@ flowchart LR
 
 ### 2.6 Assumptions and dependencies
 
-- ZAFFICO will provide brand assets, initial content, product details, team photos, and documents.
+- ZAFFICO will provide brand assets, initial content, a description of its activities, team photos, and documents.
 - ZAFFICO will provide hosting and a domain name, plus an SSL certificate.
 - Videos will be hosted externally (for example YouTube) and embedded by URL, to save server storage and bandwidth.
 
@@ -127,7 +128,7 @@ Priorities: **High** = must have for launch, **Medium** = should have, **Low** =
 
 | ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-PUB-01 | Every page shall show a header with the ZAFFICO logo and main navigation: Home, About, Products, News, Gallery, Team, Downloads, Contact. | High |
+| FR-PUB-01 | Every page shall show a header with the ZAFFICO logo and main navigation: Home, About, News, Gallery, Team, Downloads, Contact. | High |
 | FR-PUB-02 | Every page shall show a footer with contact details, quick links, social media links, and copyright. | High |
 | FR-PUB-03 | Navigation shall collapse into a mobile menu on small screens. | High |
 | FR-PUB-04 | Each page shall set a page title and meta description for SEO. | Medium |
@@ -137,7 +138,7 @@ Priorities: **High** = must have for launch, **Medium** = should have, **Low** =
 | ID | Requirement | Priority |
 | --- | --- | --- |
 | FR-HOME-01 | The home page shall show a hero section with a headline, a short introduction, and a call to action. | High |
-| FR-HOME-02 | The home page shall show products marked as "featured". | High |
+| FR-HOME-02 | The home page shall show a static "What we do" section summarising ZAFFICO's main activities (for example forest plantations, poles, timber, and seedlings). This is for information only; nothing is sold online. | High |
 | FR-HOME-03 | The home page shall show the three most recent published news articles. | High |
 | FR-HOME-04 | The home page shall show a short About summary with a link to the About page. | Medium |
 
@@ -159,16 +160,7 @@ Priorities: **High** = must have for launch, **Medium** = should have, **Low** =
 | FR-NEWS-04 | Articles that are drafts or have a future publish date shall not be visible. | High |
 | FR-NEWS-05 | Article pages shall show links to other recent articles. | Low |
 
-#### 3.1.5 Products and services
-
-| ID | Requirement | Priority |
-| --- | --- | --- |
-| FR-PROD-01 | The Products page shall list all active products with image, name, and summary. | High |
-| FR-PROD-02 | Visitors shall be able to filter products by category. | High |
-| FR-PROD-03 | Each product shall have a detail page at `/products/{slug}` with full description and image. | High |
-| FR-PROD-04 | Product detail pages shall include a call to action linking to the Contact page. | Medium |
-
-#### 3.1.6 Gallery
+#### 3.1.5 Gallery
 
 | ID | Requirement | Priority |
 | --- | --- | --- |
@@ -177,7 +169,7 @@ Priorities: **High** = must have for launch, **Medium** = should have, **Low** =
 | FR-GAL-03 | Clicking an image shall open it in a larger view (lightbox). | Medium |
 | FR-GAL-04 | Video items shall be shown as embedded players from the stored video URL. | Medium |
 
-#### 3.1.7 Team
+#### 3.1.6 Team
 
 | ID | Requirement | Priority |
 | --- | --- | --- |
@@ -185,7 +177,7 @@ Priorities: **High** = must have for launch, **Medium** = should have, **Low** =
 | FR-TEAM-02 | Each profile shall show photo, name, and position, in the order set by admins. | High |
 | FR-TEAM-03 | Visitors shall be able to view a member's biography (for example in an expandable panel or modal). | Medium |
 
-#### 3.1.8 Downloads
+#### 3.1.7 Downloads
 
 | ID | Requirement | Priority |
 | --- | --- | --- |
@@ -210,7 +202,7 @@ Priorities: **High** = must have for launch, **Medium** = should have, **Low** =
 
 | ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-DASH-01 | After login, admins shall see a dashboard with counts of news articles, products, albums, team members, and documents. | Medium |
+| FR-DASH-01 | After login, admins shall see a dashboard with counts of news articles, albums, team members, and documents. | Medium |
 | FR-DASH-02 | The dashboard shall list the five most recently updated news articles. | Low |
 
 #### 3.2.3 Common content management behaviour
@@ -236,15 +228,7 @@ These apply to every content type below.
 | FR-CNEWS-03 | Admins shall be able to schedule an article by setting a future publish date. | Medium |
 | FR-CNEWS-04 | The news list shall be filterable by published or draft status. | Medium |
 
-#### 3.2.5 Manage products and categories
-
-| ID | Requirement | Priority |
-| --- | --- | --- |
-| FR-CPROD-01 | Admins shall be able to manage product categories (name, slug). | High |
-| FR-CPROD-02 | Product fields: category, name, slug, summary, description (rich text), image, featured flag, active flag, display order. | High |
-| FR-CPROD-03 | A category that still contains products shall not be deletable. | Medium |
-
-#### 3.2.6 Manage gallery
+#### 3.2.5 Manage gallery
 
 | ID | Requirement | Priority |
 | --- | --- | --- |
@@ -254,14 +238,14 @@ These apply to every content type below.
 | FR-CGAL-04 | Admins shall be able to reorder items within an album. | Medium |
 | FR-CGAL-05 | Deleting an album shall delete its items and their files. | High |
 
-#### 3.2.7 Manage team
+#### 3.2.6 Manage team
 
 | ID | Requirement | Priority |
 | --- | --- | --- |
 | FR-CTEAM-01 | Fields: name, position, group (Board or Management), photo, biography, display order, active flag. | High |
 | FR-CTEAM-02 | Admins shall be able to reorder members within each group. | Medium |
 
-#### 3.2.8 Manage documents
+#### 3.2.7 Manage documents
 
 | ID | Requirement | Priority |
 | --- | --- | --- |
@@ -324,7 +308,7 @@ These apply to every content type below.
 | --- | --- |
 | NFR-SEO-01 | URLs shall be clean and readable, using slugs. |
 | NFR-SEO-02 | The site shall provide `sitemap.xml` and `robots.txt`. |
-| NFR-SEO-03 | News and product pages shall include Open Graph tags for social media sharing. |
+| NFR-SEO-03 | News article pages shall include Open Graph tags for social media sharing. |
 
 ---
 
@@ -351,23 +335,6 @@ erDiagram
         string cover_image
         timestamp published_at
         boolean is_published
-    }
-    PRODUCT_CATEGORIES {
-        bigint id PK
-        string name
-        string slug
-    }
-    PRODUCTS {
-        bigint id PK
-        bigint product_category_id FK
-        string name
-        string slug
-        text summary
-        text description
-        string image
-        boolean is_featured
-        boolean is_active
-        int sort_order
     }
     GALLERY_ALBUMS {
         bigint id PK
@@ -406,7 +373,6 @@ erDiagram
         timestamp published_at
         boolean is_published
     }
-    PRODUCT_CATEGORIES ||--o{ PRODUCTS : contains
     GALLERY_ALBUMS ||--o{ GALLERY_ITEMS : contains
 ```
 

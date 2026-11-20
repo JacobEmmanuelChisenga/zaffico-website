@@ -7,11 +7,8 @@ use App\Models\Document;
 use App\Models\GalleryAlbum;
 use App\Models\GalleryItem;
 use App\Models\NewsPost;
-use App\Models\Product;
-use App\Models\ProductCategory;
 use App\Models\TeamMember;
 use Database\Seeders\DatabaseSeeder;
-use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -26,13 +23,6 @@ class ContentModelsTest extends TestCase
         $post = NewsPost::factory()->create(['title' => 'ZAFFICO Plants One Million Trees']);
 
         $this->assertSame('zaffico-plants-one-million-trees', $post->slug);
-    }
-
-    public function test_slug_is_generated_from_name_for_products(): void
-    {
-        $product = Product::factory()->create(['name' => 'Pine Sawn Timber']);
-
-        $this->assertSame('pine-sawn-timber', $product->slug);
     }
 
     public function test_duplicate_titles_get_unique_slugs(): void
@@ -63,23 +53,12 @@ class ContentModelsTest extends TestCase
         $this->assertEquals([$published->id], NewsPost::published()->pluck('id')->all());
     }
 
-    public function test_active_and_featured_product_scopes(): void
+    public function test_published_gallery_albums_exclude_unpublished(): void
     {
-        $featured = Product::factory()->featured()->create();
-        $regular = Product::factory()->create();
-        Product::factory()->featured()->inactive()->create();
+        $published = GalleryAlbum::factory()->create();
+        GalleryAlbum::factory()->unpublished()->create();
 
-        $this->assertEqualsCanonicalizing([$featured->id, $regular->id], Product::active()->pluck('id')->all());
-        $this->assertEquals([$featured->id], Product::active()->featured()->pluck('id')->all());
-    }
-
-    public function test_category_with_products_cannot_be_deleted(): void
-    {
-        $category = ProductCategory::factory()->has(Product::factory())->create();
-
-        $this->expectException(QueryException::class);
-
-        $category->delete();
+        $this->assertEquals([$published->id], GalleryAlbum::published()->pluck('id')->all());
     }
 
     public function test_published_documents_exclude_unpublished_and_future_dated(): void
@@ -156,8 +135,6 @@ class ContentModelsTest extends TestCase
 
         $this->seed(DatabaseSeeder::class);
 
-        $this->assertSame(4, ProductCategory::count());
-        $this->assertSame(8, Product::count());
         $this->assertSame(12, NewsPost::published()->count());
         $this->assertSame(3, GalleryAlbum::count());
         $this->assertSame(21, GalleryItem::count());
