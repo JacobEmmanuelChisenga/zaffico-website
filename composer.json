@@ -1,9 +1,15 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "zaffico/website",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Zaffico Plc corporate website and Filament CMS.",
+    "keywords": ["zaffico", "laravel", "filament", "cms"],
+    "authors": [
+        {
+            "name": "InnovoTechSolutions",
+            "role": "Developer"
+        }
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.3",
