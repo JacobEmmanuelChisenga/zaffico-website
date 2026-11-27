@@ -2,12 +2,12 @@
 
 namespace App\Filament\Resources\NewsPosts\Tables;
 
+use App\Filament\Support\MediaTable;
 use App\Models\NewsPost;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -20,9 +20,8 @@ class NewsPostsTable
         return $table
             ->defaultSort('published_at', 'desc')
             ->columns([
-                ImageColumn::make('cover_image')
+                MediaTable::publicImage('cover_image', fn (NewsPost $record): ?string => $record->coverImageUrl())
                     ->label('Cover')
-                    ->disk('public')
                     ->square(),
                 TextColumn::make('title')
                     ->searchable()

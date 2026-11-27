@@ -30,10 +30,9 @@ The full palette, including all tints and shades, is in `resources/css/app.css`.
 
 | Use | Font | Notes |
 | --- | --- | --- |
-| Headings | Outfit (500, 600, 700) | Rounded, modern, matches the friendly feel of the logo |
-| Body text | Instrument Sans (400, 500, 600) | Highly readable at small sizes |
+| Headings and body | Palatino stack | `Palatino Linotype`, `Book Antiqua`, Palatino, then system serif fallbacks — defined in `resources/css/app.css` and the Filament admin theme |
 
-Fonts are served from the website itself (no calls to Google), which is faster and avoids privacy issues.
+Palatino is a system font (no web-font download), so pages load quickly and stay consistent with desktop publishing.
 
 ### Components
 
@@ -41,10 +40,16 @@ These are defined once in `resources/css/app.css` or as Blade components, and re
 
 | Component | Where | Description |
 | --- | --- | --- |
-| Contact bar | `components/site/top-bar.blade.php` | Thin dark green bar above the header with phone, email and address (as on the current site), plus social media links once added. On phones only the phone and "Email us" show. It scrolls away; the header below it stays. |
-| Header | `components/site/header.blade.php` | White, sticks to the top when scrolling. Tree icon and "ZAFFICO", main menu (Home, About, News, Gallery, Downloads), green "Contact us" button. On phones the menu collapses behind a menu button. |
+| Contact bar | `components/site/top-bar.blade.php` | Thin dark green bar above the header with phone, email and address (as on the current site), plus social media links once added. On phones only the phone and "Email us" show. |
+| Header | `components/site/header.blade.php` | White, sticky. Tree icon and `config('zaffico.name')` (Zaffico Plc). Desktop: Home, About, Plantations, Value addition, Resources (Careers, News, Gallery, Downloads), Contact us. Mobile: collapsible menu. |
+| Home hero | `components/site/home-hero.blade.php` | Full-bleed slideshow; left panel shows per-slide caption title and body from `config('zaffico.hero_images')`, synced by JS. Five corporate quick links in a slim bar below. |
+| Careers | `pages/careers/*` | `/careers` lists published openings; each role has a detail page with apply-by-email (or external URL). Intro and how-to-apply text are edited in Filament under **Careers → Careers page**. |
 | About dropdown | `components/site/header.blade.php`, items in `config/zaffico.php` (`about_menu`) | Hovering or clicking "About" opens a panel of six links, each with an icon and one-line description: About Us, Our Background, Corporate Philosophy, Director's Message, Board Members, Management Team. Works with the keyboard (Enter opens, Escape closes). On phones it is an expandable list inside the menu. |
-| Footer | `components/site/footer.blade.php` | Dark green, with the same wording as the current site's footer: tree logo with company name and "Timber is Our Business", vision, mission, social media icons (hidden until URLs are added), "About us" links, the list of plantations, contact details, copyright. |
+| Footer | `components/site/footer.blade.php` | Dark green, with the same wording as the current site's footer: tree logo with company name and "Timber is Our Business", vision, mission, social media icons (hidden until URLs are added), "About us" links, CMS plantation links, contact details, copyright. |
+| Plantations index | `pages/plantations/index.blade.php` | Card grid with tree icon, location, excerpt; no photos. |
+| Plantation page | `pages/plantations/show.blade.php` | Two-column layout: excerpt callout and CMS body on the left; sticky plantation sidebar on the right (mobile jump select). |
+| Plantation nav | `components/site/plantation-nav.blade.php` | Sidebar list with tree icons; active plantation in brand green. |
+| Value addition | `pages/value-addition/index.blade.php` | One scrollable page: jump links and stacked CMS sections (`value_addition_sections`). |
 | Page banner | `components/site/page-header.blade.php` | Green band at the top of every inner page with breadcrumb, page title and optional introduction. |
 | News card | `components/site/news-card.blade.php` | Cover image, date, title, excerpt, "Read more". The whole card is clickable. |
 | Buttons | `.btn` with `.btn-primary`, `.btn-gold`, `.btn-outline`, `.btn-outline-light` | Rounded "pill" buttons. Gold and light outline are for dark backgrounds. |
@@ -119,7 +124,7 @@ On phones the line moves to the left edge and each milestone shows its photo abo
 
 ### About us
 
-The About page text is fixed (not edited in the CMS) and will be provided by ZAFFICO. Our Background is a separate page (see above). The remaining sections match the "About" dropdown; each dropdown item jumps to its section (shown in brackets).
+The About page (`/about`, copy in `config/about.php` and `resources/views/pages/about.blade.php`) is fixed in version 1.0 — not edited in the CMS. Our Background is a separate page (see above). Sections match the About dropdown and footer links; each item jumps to its anchor on the About page.
 
 ```
 | PAGE BANNER: About us                                        |
@@ -199,13 +204,14 @@ The About page text is fixed (not edited in the CMS) and will be provided by ZAF
 - Clicking a photo opens it full screen (a "lightbox") with captions and next/previous arrows. It works with the keyboard (arrows and Escape) and with swiping on phones.
 - Videos show a play icon and open the YouTube or Vimeo player.
 
-### Our team (built)
+### Corporate governance (built)
 
-Reached from "Board Members" and "Management Team" in the About dropdown (`/team#board` and `/team#management`). Content comes from the Team CMS resource: only active members, in the order set by admins.
+Dedicated page at `/corporate-governance` (CEC-style: overview prose, then board photos, then management). Reached from the About dropdown (`#overview`, `#board`, `#management`). `/team` redirects here. Content comes from the Team CMS resource: only active members, in the order set by admins.
 
 ```
-| PAGE BANNER: Our team                                        |
-|  Jump to: Board of Directors | Management Team               |
+| PAGE BANNER: Corporate governance                            |
+|  Jump to: Governance overview | Board of Directors | Mgmt    |
+|  OVERVIEW (#overview) — how we are governed (config copy)    |
 +--------------------------------------------------------------+
 |  BOARD OF DIRECTORS (#board)                                 |
 |  [photo]        [photo]        [photo]        [photo]        |
@@ -261,7 +267,7 @@ Reached from "Board Members" and "Management Team" in the About dropdown (`/team
 
 ### Error pages
 
-"Page not found" (404) and "Something went wrong" (500) pages use the same header and footer, a short friendly message, and buttons back to the home page and to News.
+"Page not found" (404), "Something went wrong" (500), and "Service unavailable" (503, maintenance) use the same header and footer, a short friendly message, `noindex` for search engines, and buttons back to the home page and to News. Templates live in `resources/views/errors/` and share `components/site/error-state.blade.php`.
 
 ## 4. Responsive behaviour
 

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\GalleryItemType;
 use App\Models\Concerns\DeletesFiles;
+use App\Support\PublicMedia;
 use Database\Factories\GalleryItemFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -38,6 +39,15 @@ class GalleryItem extends Model
     public function fileAttributes(): array
     {
         return ['image_path'];
+    }
+
+    public function imageUrl(): ?string
+    {
+        if ($this->type !== GalleryItemType::Image || blank($this->image_path)) {
+            return null;
+        }
+
+        return PublicMedia::url($this->image_path);
     }
 
     /**

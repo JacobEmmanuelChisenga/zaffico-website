@@ -1,8 +1,16 @@
+@props([
+    'overlay' => false,
+])
+
 @php
     $contact = config('zaffico.contact');
 @endphp
 
-<div class="bg-brand-green-900 text-xs text-white/80">
+<div @class([
+    'text-xs text-white/80',
+    'relative z-50 bg-brand-green-900' => ! $overlay,
+    'fixed inset-x-0 top-0 z-50 bg-brand-green-900/75 backdrop-blur-sm' => $overlay,
+])>
     <div class="container-site flex h-10 items-center justify-between gap-6">
         <ul class="flex items-center gap-5 sm:gap-7">
             <li>

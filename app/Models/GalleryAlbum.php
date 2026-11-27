@@ -4,14 +4,17 @@ namespace App\Models;
 
 use App\Models\Concerns\DeletesFiles;
 use App\Models\Concerns\HasSlug;
+use App\Support\PublicMedia;
 use Database\Factories\GalleryAlbumFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @method static Builder<GalleryAlbum> published()
+ */
 #[Fillable(['title', 'slug', 'description', 'cover_image', 'is_published'])]
 class GalleryAlbum extends Model
 {
@@ -50,6 +53,11 @@ class GalleryAlbum extends Model
         return ['cover_image'];
     }
 
+    public function coverImageUrl(): ?string
+    {
+        return PublicMedia::url($this->cover_image);
+    }
+
     /**
      * @return HasMany<GalleryItem, $this>
      */
@@ -58,9 +66,8 @@ class GalleryAlbum extends Model
         return $this->hasMany(GalleryItem::class)->orderBy('sort_order');
     }
 
-    #[Scope]
-    protected function published(Builder $query): void
+    protected function scopePublished(Builder $query): Builder
     {
-        $query->where('is_published', true);
+        return $query->where('is_published', true);
     }
 }

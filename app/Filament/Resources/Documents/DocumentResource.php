@@ -25,7 +25,11 @@ class DocumentResource extends Resource
 
     protected static ?int $navigationSort = 3;
 
-    protected static ?string $navigationLabel = 'Documents';
+    protected static ?string $navigationLabel = 'Corporate announcements';
+
+    protected static ?string $pluralModelLabel = 'Corporate announcements';
+
+    protected static ?string $modelLabel = 'Corporate announcement';
 
     protected static ?string $recordTitleAttribute = 'title';
 

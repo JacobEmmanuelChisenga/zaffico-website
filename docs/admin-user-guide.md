@@ -56,7 +56,18 @@ Every section works the same way:
 
 Deleting an album also deletes all of its photos.
 
-## 6. Team
+## 6. CSR programmes
+
+1. Go to **Organisation → CSR**, then click **New**.
+2. Enter a **Title** (slug is generated automatically). Add optional **Theme** (eyebrow) and **Subtitle**.
+3. Write the **Summary** for the public listing. Add **Body** for a full programme profile page (optional but recommended).
+4. Upload a **Photo** if you have one.
+5. Optionally link a **News** article for a “Related news” button on the card.
+6. Set **Order**, turn **Published** on, and set **Publish date**, then **Create**.
+
+Use the reorder handle in the list to control the order on `/csr`.
+
+## 7. Team
 
 1. Go to **Team**, then click **New team member**.
 2. Enter **Name** and **Position**, then choose the **Group** (*Board* or *Management*).
@@ -65,7 +76,7 @@ Deleting an album also deletes all of its photos.
 5. Click **Create**. New members are added to the end of their group.
 6. To set the order people appear in on the website (for example, the Board Chairperson first), click the reorder button above the list and drag the rows. Turn off **Show on website** to hide someone without deleting them.
 
-## 7. Documents (Downloads)
+## 8. Documents (Downloads)
 
 1. Go to **Documents**, then click **New**.
 2. Enter a **Title** and choose a **Category** (*Annual Report*, *Policy*, *Brochure*, *Other*).
@@ -75,7 +86,7 @@ Deleting an album also deletes all of its photos.
 
 To replace a document, edit it and upload the new file. The old file is removed automatically.
 
-## 8. Managing admin users (Super Admins only)
+## 9. Managing admin users (Super Admins only)
 
 1. Go to **Users**, then click **New**.
 2. Enter the person's **Name**, **Email**, and a temporary **Password**.
@@ -84,7 +95,7 @@ To replace a document, edit it and upload the new file. The old file is removed 
 
 To remove someone's access, edit the user and turn off **Admin**, or delete the user.
 
-## 9. Good practice
+## 10. Good practice
 
 - Check how your content looks on the public website after publishing.
 - Keep titles short and clear.

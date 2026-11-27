@@ -7,7 +7,7 @@
 | Document version | 1.1 (Draft) |
 | Date | 20 November 2026 |
 | Status | For review |
-| Prepared for | Zambia Forestry and Forest Industries Corporation Limited (ZAFFICO) |
+| Prepared for | ZAFFICO PLC |
 | Technology | Laravel 13, PHP 8.3, PostgreSQL, Filament, Tailwind CSS 4 |
 
 ### Revision history
@@ -177,7 +177,17 @@ Priorities: **High** = must have for launch, **Medium** = should have, **Low** =
 | FR-TEAM-02 | Each profile shall show photo, name, and position, in the order set by admins. | High |
 | FR-TEAM-03 | Visitors shall be able to view a member's biography (for example in an expandable panel or modal). | Medium |
 
-#### 3.1.7 Downloads
+#### 3.1.7 Plantations
+
+| ID | Requirement | Priority |
+| --- | --- | --- |
+| FR-PLANT-01 | The Plantations index at `/plantations` shall list published plantation pages in admin-defined order. | High |
+| FR-PLANT-02 | Each plantation shall have its own page at `/plantations/{slug}` with title, optional location, optional excerpt, and rich-text body. | High |
+| FR-PLANT-03 | Draft or future-dated plantation pages shall not be visible publicly. | High |
+| FR-PLANT-04 | The site footer shall list published plantations as links to their pages. | High |
+| FR-PLANT-05 | Admins shall create, edit, reorder, publish, and delete plantation pages in the CMS. | High |
+
+#### 3.1.8 Downloads
 
 | ID | Requirement | Priority |
 | --- | --- | --- |
@@ -428,7 +438,6 @@ The system is accepted for launch when:
 - CMS-editable static pages and homepage slider
 - Contact form with messages stored in the CMS
 - Newsletter sign-up ("Subscribe Now" in the footer) with subscribers listed and exportable in the CMS
-- Individual plantation pages (Dola Hill, Ichimpe, Chati and others listed in the footer)
 - Multi-language support
 - Role-based permissions with finer control (for example Filament Shield)
 - Analytics dashboard

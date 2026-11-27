@@ -1,10 +1,11 @@
 @props([
     'title' => null,
     'description' => config('zaffico.summary'),
+    'noindex' => false,
 ])
 
 @php
-    $pageTitle = $title ? $title.' | '.config('zaffico.name') : config('zaffico.name').' | '.config('zaffico.legal_name');
+    $pageTitle = $title ? $title.' | '.config('zaffico.name') : config('zaffico.name');
 @endphp
 
 <!DOCTYPE html>
@@ -17,11 +18,18 @@
         <meta name="description" content="{{ Str::limit(strip_tags($description), 160) }}">
         <link rel="canonical" href="{{ url()->current() }}">
 
+        @if (filled(config('zaffico.google_site_verification')))
+            <meta name="google-site-verification" content="{{ config('zaffico.google_site_verification') }}">
+        @endif
+
         <meta property="og:site_name" content="{{ config('zaffico.name') }}">
         <meta property="og:title" content="{{ $pageTitle }}">
         <meta property="og:description" content="{{ Str::limit(strip_tags($description), 200) }}">
         <meta property="og:url" content="{{ url()->current() }}">
         <meta property="og:type" content="website">
+        @if ($noindex)
+            <meta name="robots" content="noindex, nofollow">
+        @endif
         {{ $meta ?? '' }}
 
         <link rel="icon" type="image/png" href="{{ asset('images/brand/zaffico-icon.png') }}">

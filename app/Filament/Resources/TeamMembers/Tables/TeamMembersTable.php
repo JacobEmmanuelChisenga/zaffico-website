@@ -3,12 +3,13 @@
 namespace App\Filament\Resources\TeamMembers\Tables;
 
 use App\Enums\TeamGroup;
+use App\Filament\Support\MediaTable;
+use App\Models\TeamMember;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
-use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -22,8 +23,7 @@ class TeamMembersTable
             ->defaultSort('sort_order')
             ->modifyQueryUsing(fn ($query) => $query->orderBy('group'))
             ->columns([
-                ImageColumn::make('photo')
-                    ->disk('public')
+                MediaTable::publicImage('photo', fn (TeamMember $record): ?string => $record->photoUrl())
                     ->circular(),
                 TextColumn::make('name')
                     ->searchable()

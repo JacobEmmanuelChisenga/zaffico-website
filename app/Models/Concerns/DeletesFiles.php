@@ -2,6 +2,7 @@
 
 namespace App\Models\Concerns;
 
+use App\Support\PublicMedia;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
@@ -36,7 +37,11 @@ trait DeletesFiles
 
     protected static function deleteStoredFiles(mixed $paths): void
     {
-        $paths = array_filter(Arr::wrap($paths));
+        $paths = array_filter(Arr::wrap($paths), function (mixed $path): bool {
+            return is_string($path)
+                && $path !== ''
+                && ! PublicMedia::isBundledAsset($path);
+        });
 
         if ($paths !== []) {
             Storage::disk('public')->delete($paths);

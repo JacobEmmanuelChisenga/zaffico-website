@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\NewsPosts\Schemas;
 
+use App\Filament\Support\FileUploads;
 use App\Filament\Support\SlugField;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
@@ -56,14 +57,16 @@ class NewsPostForm
                         ]),
                     Section::make('Cover image')
                         ->schema([
-                            FileUpload::make('cover_image')
-                                ->hiddenLabel()
-                                ->image()
-                                ->imageEditor()
-                                ->disk('public')
-                                ->directory('news')
-                                ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
-                                ->maxSize(5120),
+                            FileUploads::publicImage(
+                                FileUpload::make('cover_image')
+                                    ->hiddenLabel()
+                                    ->image()
+                                    ->imageEditor()
+                                    ->disk('public')
+                                    ->directory('news')
+                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                                    ->maxSize(5120),
+                            ),
                         ]),
                 ])->columnSpan(['lg' => 1]),
             ]);

@@ -3,6 +3,9 @@
 namespace App\Filament\Resources\GalleryAlbums\RelationManagers;
 
 use App\Enums\GalleryItemType;
+use App\Filament\Support\FileUploads;
+use App\Filament\Support\MediaTable;
+use App\Models\GalleryItem;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
@@ -17,7 +20,6 @@ use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
-use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -40,16 +42,18 @@ class ItemsRelationManager extends RelationManager
                     ->inline()
                     ->live()
                     ->required(),
-                FileUpload::make('image_path')
-                    ->label('Image')
-                    ->image()
-                    ->imageEditor()
-                    ->disk('public')
-                    ->directory('gallery/items')
-                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
-                    ->maxSize(5120)
-                    ->visible(fn (Get $get): bool => self::typeIs($get('type'), GalleryItemType::Image))
-                    ->required(fn (Get $get): bool => self::typeIs($get('type'), GalleryItemType::Image)),
+                FileUploads::publicImage(
+                    FileUpload::make('image_path')
+                        ->label('Image')
+                        ->image()
+                        ->imageEditor()
+                        ->disk('public')
+                        ->directory('gallery/items')
+                        ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                        ->maxSize(5120)
+                        ->visible(fn (Get $get): bool => self::typeIs($get('type'), GalleryItemType::Image))
+                        ->required(fn (Get $get): bool => self::typeIs($get('type'), GalleryItemType::Image)),
+                ),
                 TextInput::make('video_url')
                     ->label('Video link')
                     ->helperText('Paste a YouTube or Vimeo link.')
@@ -70,9 +74,8 @@ class ItemsRelationManager extends RelationManager
             ->reorderable('sort_order')
             ->defaultSort('sort_order')
             ->columns([
-                ImageColumn::make('image_path')
+                MediaTable::publicImage('image_path', fn (GalleryItem $record): ?string => $record->imageUrl())
                     ->label('Preview')
-                    ->disk('public')
                     ->square(),
                 TextColumn::make('type')
                     ->badge(),

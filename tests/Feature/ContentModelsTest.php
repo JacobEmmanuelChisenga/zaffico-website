@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\GalleryItemType;
+use App\Models\CsrInitiative;
 use App\Models\Document;
 use App\Models\GalleryAlbum;
 use App\Models\GalleryItem;
@@ -136,14 +137,22 @@ class ContentModelsTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $this->assertSame(12, NewsPost::published()->count());
-        $this->assertSame(3, GalleryAlbum::count());
-        $this->assertSame(21, GalleryItem::count());
+        $this->assertTrue(NewsPost::published()->where('slug', 'zaffico-marathon')->exists());
+        $this->assertSame(5, GalleryAlbum::count());
+        $this->assertSame(26, GalleryItem::count());
+        $this->assertTrue(GalleryAlbum::where('slug', 'partnerships-and-events')->exists());
         $this->assertSame(16, TeamMember::count());
         $this->assertSame(8, TeamMember::where('group', 'board')->count());
         $this->assertSame(8, TeamMember::where('group', 'management')->count());
         $this->assertTrue(TeamMember::where('name', 'Dr. Alvert Namasamu Ng\'andu')->exists());
         $this->assertTrue(TeamMember::where('name', 'Brian Jere')->exists());
-        $this->assertSame(4, Document::count());
-        $this->assertTrue(Document::all()->every(fn (Document $document) => $document->file_size > 0));
+        $this->assertSame(5, Document::count());
+        $this->assertSame(5, CsrInitiative::published()->count());
+        $this->assertTrue(CsrInitiative::where('slug', 'mothers-shelter-lufwanyama')->exists());
+        $this->assertTrue(CsrInitiative::where('slug', 'forest-rangers-football-club')->exists());
+        $this->assertTrue(Document::where('title', 'Strategic Plan 2024 to 2028')->exists());
+        $this->assertTrue(
+            Document::all()->every(fn (Document $document) => $document->isExternalFile() || $document->file_size > 0)
+        );
     }
 }

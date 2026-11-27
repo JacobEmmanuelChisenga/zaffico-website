@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\GalleryAlbums\Schemas;
 
+use App\Filament\Support\FileUploads;
 use App\Filament\Support\SlugField;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
@@ -34,14 +35,16 @@ class GalleryAlbumForm
                         ]),
                     Section::make('Cover image')
                         ->schema([
-                            FileUpload::make('cover_image')
-                                ->hiddenLabel()
-                                ->image()
-                                ->imageEditor()
-                                ->disk('public')
-                                ->directory('gallery/covers')
-                                ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
-                                ->maxSize(5120),
+                            FileUploads::publicImage(
+                                FileUpload::make('cover_image')
+                                    ->hiddenLabel()
+                                    ->image()
+                                    ->imageEditor()
+                                    ->disk('public')
+                                    ->directory('gallery/covers')
+                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                                    ->maxSize(5120),
+                            ),
                         ]),
                 ])->columnSpan(['lg' => 1]),
             ]);

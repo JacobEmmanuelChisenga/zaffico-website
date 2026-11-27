@@ -8,6 +8,29 @@
 
     $milestones = [
         [
+            'year' => '2026',
+            'date' => '19 October 2026',
+            'title' => 'New name and logo',
+            'image' => 'rebranding.png',
+            'alt' => 'Zaffico Plc unveils its new name and logo at a ceremony in Lusaka',
+            'paragraphs' => [
+                'On <strong>19 October 2026</strong>, Zaffico Plc unveiled its <strong>new name and logo</strong> in Lusaka—a milestone in the company\'s transformation and its commitment to creating lasting value for Zambia. The ceremony marked a new chapter as the forestry and timber company strengthens its contribution to national development, sustainable forestry, value addition and local economic growth.',
+                'The company, formerly <strong>Zambia Forestry and Forest Industries Corporation Limited</strong>, now trades as <strong>Zaffico Plc</strong>, keeping the heritage and recognition built over decades while presenting a modern, forward-looking brand. Managing Director Mundia Mundia said the identity reflects Zaffico\'s broader purpose and the value it delivers to customers, communities, employees and shareholders.',
+                'The new logo expresses roots in Zambia\'s forests and ambition to grow: a tree-inspired symbol for forestry at the heart of the business, with an upward form for progress, sustainability and long-term value. The identity is anchored on the promise <strong>&ldquo;Rooted in Zambia, Growing Lasting Value&rdquo;</strong>—quality products and dependable service, responsible forestry and improved livelihoods, and a wood-processing enterprise supporting industrialisation, local manufacturing and employment.',
+            ],
+        ],
+        [
+            'year' => '2025',
+            'date' => '2025',
+            'title' => 'Kalulushi industrial wet mill',
+            'image' => 'sawmill.png',
+            'alt' => 'Zaffico industrial wet mill at Kalulushi processing plantation timber',
+            'paragraphs' => [
+                'As part of its 2024–2028 value-addition and industrialisation plan, Zaffico commissioned an <strong>industrial wet mill in Kalulushi</strong> (US$7&nbsp;million) on the Copperbelt, close to the pole treatment plant on Kalulushi–Sabina Road.',
+                'The mill is <strong>operational</strong>, processing plantation-grown roundwood into sawn timber and supporting the shift from raw log sales toward processed wood products for construction, joinery and furniture manufacturing.',
+            ],
+        ],
+        [
             'year' => '2020',
             'date' => '12 February 2020',
             'title' => 'Listed on the Lusaka Securities Exchange',
@@ -57,12 +80,11 @@
             'year' => '1982',
             'date' => 'September 1982',
             'title' => 'Incorporated',
-            'image' => 'zaffico-original-logo.png',
-            'alt' => 'The ZAFFICO logo used in earlier years',
-            'contain' => true,
+            'image' => 'zafficoworkers.png',
+            'alt' => 'Zaffico plantation workers demonstrating felling techniques with personal protective equipment',
             'paragraphs' => [
-                'The Zambia Forestry and Forest Industries Corporation (ZAFFICO) PLC is the country\'s largest forestry company. The Corporation was incorporated in September 1982 as a Limited Company under the then Companies Act Cap 388 of the Laws of Zambia, following the commercialisation of the <strong>Industrial Plantations Division (IPD)</strong> of the Forestry Department under the Ministry of Lands and Natural Resources.',
-                'ZAFFICO currently draws its mandate from the Companies Act No. 10 of 2017 of the Laws of Zambia.',
+                'Zaffico was incorporated in September 1982 as a limited company under the then Companies Act Cap 388, following the commercialisation of the <strong>Industrial Plantations Division (IPD)</strong> of the Forestry Department—with support from a World Bank loan. The parastatal was established to meet Zambia\'s growing timber demand through industrial pine and eucalyptus plantations, complementing overstretched indigenous forests.',
+                'In the late 1980s, studies of working conditions under an <strong>International Labour Organisation (ILO)</strong> technical assistance project led to action on worker safety and productivity—including demonstration of appropriate felling techniques and personal protective equipment, and a system for accident recording. Zaffico today draws its mandate from the Companies Act No.&nbsp;10 of 2017.',
             ],
         ],
     ];
@@ -84,7 +106,7 @@
                 <p class="eyebrow">Who we are</p>
                 <h2 class="section-title">Zambia's largest forestry company</h2>
                 <p class="mt-6 text-lg leading-relaxed">
-                    The Zambia Forestry and Forest Industries Corporation (ZAFFICO) PLC is the country's largest forestry company.
+                    ZAFFICO PLC is the country's largest forestry company.
                     The Corporation was incorporated in September 1982 as a Limited Company under the then Companies Act Cap 388 of the Laws of Zambia.
                 </p>
             </div>
@@ -103,33 +125,38 @@
     {{-- Timeline --}}
     <section class="section border-t border-stone-100">
         <div class="container-site">
-            <div class="mx-auto max-w-2xl text-center">
+            <div class="mx-auto max-w-2xl text-center" data-reveal="fade">
                 <p class="eyebrow">Our journey</p>
                 <h2 class="section-title">Key milestones</h2>
             </div>
 
-            <div class="relative mt-16">
-                <div class="absolute top-0 bottom-0 left-7 w-px bg-brand-green-100 lg:left-1/2" aria-hidden="true"></div>
+            <div class="relative mt-16" data-timeline>
+                <div class="absolute top-0 bottom-0 left-7 w-px bg-brand-green-100 lg:left-1/2 lg:-translate-x-px" aria-hidden="true"
+                    data-timeline-track></div>
+                <div class="absolute top-0 bottom-0 left-7 z-[1] w-px origin-top bg-brand-green will-change-transform lg:left-1/2 lg:-translate-x-px"
+                    aria-hidden="true" data-timeline-progress style="transform: scaleY(0)"></div>
 
                 <ol class="relative space-y-16 lg:space-y-24">
                     @foreach ($milestones as $milestone)
-                        <li class="relative pl-20 lg:grid lg:grid-cols-2 lg:items-center lg:gap-24 lg:pl-0">
-                            <span class="absolute top-0 left-7 z-10 -translate-x-1/2 rounded-full bg-brand-green px-3 py-1.5 font-display text-sm font-semibold text-white ring-8 ring-white lg:top-1/2 lg:left-1/2 lg:-translate-y-1/2">
+                        <li class="relative pl-20 lg:grid lg:grid-cols-2 lg:items-center lg:gap-24 lg:pl-0"
+                            data-timeline-item>
+                            <span data-timeline-year
+                                class="absolute top-0 left-7 z-10 rounded-full bg-brand-green px-3 py-1.5 font-display text-sm font-semibold text-white ring-8 ring-white lg:top-1/2 lg:left-1/2">
                                 {{ $milestone['year'] }}
                             </span>
 
-                            <div @class(['lg:order-2' => $loop->odd])>
+                            <div @class(['lg:order-2' => $loop->odd]) data-timeline-panel="media">
                                 @if ($milestone['contain'] ?? false)
                                     <div class="grid aspect-[3/2] place-items-center rounded-3xl bg-white p-10 ring-1 ring-stone-200">
-                                        <img src="{{ asset('images/background/'.$milestone['image']) }}" alt="{{ $milestone['alt'] }}" loading="lazy" class="max-h-full w-auto">
+                                        <img src="{{ asset('images/background/'.$milestone['image']) }}" alt="{{ $milestone['alt'] }}" loading="lazy" decoding="async" class="max-h-full w-auto">
                                     </div>
                                 @else
-                                    <img src="{{ asset('images/background/'.$milestone['image']) }}" alt="{{ $milestone['alt'] }}" loading="lazy"
+                                    <img src="{{ asset('images/background/'.$milestone['image']) }}" alt="{{ $milestone['alt'] }}" loading="lazy" decoding="async"
                                         class="aspect-[3/2] w-full rounded-3xl object-cover shadow-sm">
                                 @endif
                             </div>
 
-                            <div @class(['mt-8 lg:mt-0', 'lg:order-1' => $loop->odd])>
+                            <div @class(['mt-8 lg:mt-0', 'lg:order-1' => $loop->odd]) data-timeline-panel="content">
                                 <p class="eyebrow">{{ $milestone['date'] }}</p>
                                 <h3 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{{ $milestone['title'] }}</h3>
                                 <div class="mt-5 space-y-4 leading-relaxed [&_strong]:font-semibold [&_strong]:text-stone-900">

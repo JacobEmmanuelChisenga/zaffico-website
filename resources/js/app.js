@@ -1,3 +1,20 @@
+import { initHeroSlideshow } from './hero-slideshow';
+import { initMotion } from './motion';
+
+document.documentElement.classList.add('js');
+
+initMotion();
+
+const runAfterDomReady = (callback) => {
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', callback, { once: true });
+    } else {
+        callback();
+    }
+};
+
+runAfterDomReady(() => initHeroSlideshow());
+
 const toggle = document.querySelector('[data-menu-toggle]');
 const menu = document.getElementById('mobile-menu');
 
@@ -90,3 +107,66 @@ if (memberDialog) {
         if (event.target === memberDialog) memberDialog.close();
     });
 }
+
+const galleryDialog = document.getElementById('gallery-lightbox');
+const galleryDataEl = document.getElementById('gallery-lightbox-data');
+
+if (galleryDialog && galleryDataEl) {
+    const slides = JSON.parse(galleryDataEl.textContent);
+    const imageEl = galleryDialog.querySelector('[data-gallery-image]');
+    const captionEl = galleryDialog.querySelector('[data-gallery-caption]');
+    let index = 0;
+
+    const showSlide = (nextIndex) => {
+        index = (nextIndex + slides.length) % slides.length;
+        const slide = slides[index];
+        imageEl.src = slide.url;
+        imageEl.alt = slide.caption || 'Gallery image';
+        captionEl.textContent = slide.caption || '';
+        captionEl.classList.toggle('hidden', !slide.caption);
+    };
+
+    const openGallery = (startIndex) => {
+        showSlide(startIndex);
+        galleryDialog.showModal();
+    };
+
+    document.querySelectorAll('[data-gallery-open]').forEach((button) => {
+        button.addEventListener('click', () => openGallery(Number(button.dataset.galleryIndex)));
+    });
+
+    galleryDialog.querySelector('[data-gallery-close]').addEventListener('click', () => galleryDialog.close());
+
+    galleryDialog.querySelector('[data-gallery-prev]').addEventListener('click', () => showSlide(index - 1));
+    galleryDialog.querySelector('[data-gallery-next]').addEventListener('click', () => showSlide(index + 1));
+
+    galleryDialog.addEventListener('click', (event) => {
+        if (event.target === galleryDialog) galleryDialog.close();
+    });
+
+    galleryDialog.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') showSlide(index - 1);
+        if (event.key === 'ArrowRight') showSlide(index + 1);
+        if (event.key === 'Escape') galleryDialog.close();
+    });
+
+    let touchStartX = 0;
+    galleryDialog.addEventListener(
+        'touchstart',
+        (event) => {
+            touchStartX = event.changedTouches[0].screenX;
+        },
+        { passive: true },
+    );
+    galleryDialog.addEventListener(
+        'touchend',
+        (event) => {
+            const delta = event.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(delta) > 48) {
+                showSlide(index + (delta < 0 ? 1 : -1));
+            }
+        },
+        { passive: true },
+    );
+}
+

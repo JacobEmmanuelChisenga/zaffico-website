@@ -2,8 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Auth\Login;
+use App\Filament\Auth\RequestPasswordReset;
 use App\Models\User;
+use Database\Seeders\AdminUserSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class AdminPanelAccessTest extends TestCase
@@ -17,7 +23,11 @@ class AdminPanelAccessTest extends TestCase
 
     public function test_login_page_is_available(): void
     {
-        $this->get('/admin/login')->assertOk();
+        $this->get('/admin/login')
+            ->assertOk()
+            ->assertSee('Welcome back')
+            ->assertSee('Back to public website')
+            ->assertSee(config('zaffico.name'), false);
     }
 
     public function test_non_admin_users_cannot_access_the_panel(): void
@@ -39,6 +49,67 @@ class AdminPanelAccessTest extends TestCase
         $superAdmin = User::factory()->superAdmin()->create();
 
         $this->actingAs($superAdmin)->get('/admin')->assertOk();
+    }
+
+    public function test_admin_login_is_rate_limited_after_three_attempts(): void
+    {
+        User::factory()->admin()->create(['email' => 'locked@example.com']);
+
+        $component = Login::class;
+        $key = 'livewire-rate-limiter:'.sha1($component.'|authenticate|'.'127.0.0.1');
+
+        RateLimiter::clear($key);
+
+        for ($i = 0; $i < 3; $i++) {
+            Livewire::test($component)
+                ->set('data.email', 'locked@example.com')
+                ->set('data.password', 'wrong-password')
+                ->call('authenticate');
+        }
+
+        Livewire::test($component)
+            ->set('data.email', 'locked@example.com')
+            ->set('data.password', 'wrong-password')
+            ->call('authenticate')
+            ->assertNotified();
+
+        $this->assertTrue(RateLimiter::tooManyAttempts($key, 3));
+    }
+
+    public function test_admin_password_reset_request_is_rate_limited_after_three_attempts(): void
+    {
+        $component = RequestPasswordReset::class;
+        $key = 'livewire-rate-limiter:'.sha1($component.'|request|'.'127.0.0.1');
+
+        RateLimiter::clear($key);
+
+        for ($i = 0; $i < 3; $i++) {
+            Livewire::test($component)
+                ->set('data.email', 'unknown@example.com')
+                ->call('request');
+        }
+
+        Livewire::test($component)
+            ->set('data.email', 'unknown@example.com')
+            ->call('request')
+            ->assertNotified();
+
+        $this->assertTrue(RateLimiter::tooManyAttempts($key, 3));
+    }
+
+    public function test_admin_user_seeder_creates_zaffico_accounts(): void
+    {
+        $this->seed(AdminUserSeeder::class);
+
+        $superAdmin = User::where('email', 'superadmin@zaffico.co.zm')->firstOrFail();
+        $this->assertTrue($superAdmin->is_admin);
+        $this->assertTrue($superAdmin->is_super_admin);
+        $this->assertTrue(Hash::check('password', $superAdmin->password));
+
+        $admin = User::where('email', 'admin@zaffico.co.zm')->firstOrFail();
+        $this->assertTrue($admin->is_admin);
+        $this->assertFalse($admin->is_super_admin);
+        $this->assertTrue(Hash::check('password', $admin->password));
     }
 
     public function test_create_admin_command_creates_a_super_admin(): void

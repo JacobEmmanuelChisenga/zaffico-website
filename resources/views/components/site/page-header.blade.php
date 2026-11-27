@@ -4,19 +4,19 @@
     'breadcrumbs' => [],
 ])
 
-<section class="relative overflow-hidden bg-brand-green text-white">
-    <img src="{{ asset('images/brand/zaffico-icon-white.png') }}" alt=""
+<section class="relative overflow-hidden bg-brand-green text-white" data-reveal="fade">
+    <img src="{{ asset('images/brand/zaffico-icon-white.png') }}" alt="" loading="lazy" decoding="async"
         class="pointer-events-none absolute -right-16 -bottom-24 w-96 opacity-10 select-none">
 
     <div class="container-site relative py-14 sm:py-20">
         <nav aria-label="Breadcrumb">
-            <ol class="flex flex-wrap items-center gap-2 text-sm text-white/70">
+            <ol class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-white/70">
                 <li><a href="{{ route('home') }}" class="hover:text-white">Home</a></li>
                 @foreach ($breadcrumbs as $label => $url)
-                    <li aria-hidden="true">/</li>
+                    <li class="px-0.5 text-white/40 select-none" aria-hidden="true">/</li>
                     <li><a href="{{ $url }}" class="hover:text-white">{{ $label }}</a></li>
                 @endforeach
-                <li aria-hidden="true">/</li>
+                <li class="px-0.5 text-white/40 select-none" aria-hidden="true">/</li>
                 <li class="text-white" aria-current="page">{{ $title }}</li>
             </ol>
         </nav>

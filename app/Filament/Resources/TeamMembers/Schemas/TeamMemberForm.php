@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\TeamMembers\Schemas;
 
 use App\Enums\TeamGroup;
+use App\Filament\Support\FileUploads;
 use App\Models\TeamMember;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
@@ -50,16 +51,18 @@ class TeamMemberForm
                     Section::make('Photo')
                         ->description('Square, head-and-shoulders photos look best.')
                         ->schema([
-                            FileUpload::make('photo')
-                                ->hiddenLabel()
-                                ->image()
-                                ->imageEditor()
-                                ->imageAspectRatio('1:1')
-                                ->automaticallyCropImagesToAspectRatio()
-                                ->disk('public')
-                                ->directory('team')
-                                ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
-                                ->maxSize(5120),
+                            FileUploads::publicImage(
+                                FileUpload::make('photo')
+                                    ->hiddenLabel()
+                                    ->image()
+                                    ->imageEditor()
+                                    ->imageAspectRatio('1:1')
+                                    ->automaticallyCropImagesToAspectRatio()
+                                    ->disk('public')
+                                    ->directory('team')
+                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                                    ->maxSize(5120),
+                            ),
                         ]),
                 ])->columnSpan(['lg' => 1]),
             ]);

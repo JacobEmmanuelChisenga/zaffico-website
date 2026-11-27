@@ -2,12 +2,13 @@
 
 namespace App\Filament\Resources\GalleryAlbums\Tables;
 
+use App\Filament\Support\MediaTable;
+use App\Models\GalleryAlbum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
-use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
@@ -19,9 +20,8 @@ class GalleryAlbumsTable
         return $table
             ->defaultSort('created_at', 'desc')
             ->columns([
-                ImageColumn::make('cover_image')
+                MediaTable::publicImage('cover_image', fn (GalleryAlbum $record): ?string => $record->coverImageUrl())
                     ->label('Cover')
-                    ->disk('public')
                     ->square(),
                 TextColumn::make('title')
                     ->searchable()

@@ -1,0 +1,418 @@
+
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+@theme {
+    --font-palatino: 'Palatino Linotype', 'Book Antiqua', Palatino, 'Times New Roman', Times, serif;
+    --font-sans: var(--font-palatino);
+    --font-display: var(--font-palatino);
+
+    --color-brand-gold: #afa34e;
+    --color-brand-green: #586f3d;
+    --color-brand-green-50: #f3f6ef;
+    --color-brand-green-100: #e3ead9;
+    --color-brand-green-800: #364526;
+    --color-brand-green-900: #26301b;
+}
+
+/* —— Auth (login / forgot password) —— */
+
+.zaffico-auth-layout {
+    min-height: 100dvh;
+    background:
+        radial-gradient(ellipse 120% 80% at 100% 0%, rgb(175 163 78 / 10%), transparent 50%),
+        radial-gradient(ellipse 80% 60% at 0% 100%, rgb(88 111 61 / 12%), transparent 45%),
+        var(--color-brand-green-50);
+}
+
+.zaffico-auth-shell {
+    display: grid;
+    min-height: 100dvh;
+
+    @media (width >= 64rem) {
+        grid-template-columns: minmax(20rem, 1.08fr) minmax(24rem, 1fr);
+    }
+}
+
+.zaffico-auth-hero {
+    display: none;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(165deg, var(--color-brand-green-900) 0%, #141a10 42%, var(--color-brand-green-800) 100%);
+
+    @media (width >= 64rem) {
+        display: flex;
+        align-items: center;
+        padding: 3.5rem 4rem;
+    }
+}
+
+.zaffico-auth-hero-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(165deg, rgb(38 48 27 / 88%), rgb(26 33 20 / 94%));
+}
+
+.zaffico-auth-hero-bg-photo {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+}
+
+.zaffico-auth-hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 27rem;
+    color: rgb(255 255 255 / 92%);
+}
+
+.zaffico-auth-hero-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.zaffico-auth-hero-icon {
+    height: 3.25rem;
+    width: 3.25rem;
+    flex-shrink: 0;
+}
+
+.zaffico-auth-hero-kicker {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-brand-gold);
+}
+
+.zaffico-auth-hero-site-name {
+    margin-top: 0.15rem;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #fff;
+}
+
+.zaffico-auth-hero-title {
+    margin-top: 2rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: #fff;
+}
+
+.zaffico-auth-hero-lead {
+    margin-top: 1rem;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: rgb(255 255 255 / 80%);
+}
+
+.zaffico-auth-hero-points {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1.15rem 1.25rem;
+    list-style: none;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: rgb(255 255 255 / 82%);
+    border-radius: 1rem;
+    border: 1px solid rgb(255 255 255 / 12%);
+    background: rgb(255 255 255 / 6%);
+    backdrop-filter: blur(8px);
+}
+
+.zaffico-auth-hero-points li {
+    display: flex;
+    gap: 0.55rem;
+    align-items: flex-start;
+}
+
+.zaffico-auth-hero-points li::before {
+    margin-top: 0.45rem;
+    height: 0.35rem;
+    width: 0.35rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: var(--color-brand-gold);
+    content: '';
+}
+
+.zaffico-auth-hero-tagline {
+    margin-top: 2.25rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgb(175 163 78 / 85%);
+}
+
+.zaffico-auth-mobile-head {
+    width: 100%;
+    max-width: 28rem;
+    margin-inline: auto;
+    margin-bottom: 1.25rem;
+    padding: 0.85rem 1.1rem;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, var(--color-brand-green-900), var(--color-brand-green-800));
+    box-shadow: 0 8px 24px rgb(38 48 27 / 18%);
+}
+
+.zaffico-auth-mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+}
+
+.zaffico-auth-mobile-brand-text {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    line-height: 1.2;
+}
+
+.zaffico-auth-form-ctn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 1.5rem 1.25rem 2.5rem;
+}
+
+@media (width >= 40rem) {
+    .zaffico-auth-form-ctn {
+        padding: 2.5rem 2rem 3rem;
+    }
+}
+
+@media (width >= 64rem) {
+    .zaffico-auth-form-ctn {
+        padding: 3rem 3.5rem;
+    }
+}
+
+.zaffico-auth-main {
+    width: 100%;
+    max-width: 28rem;
+}
+
+.zaffico-auth-footer {
+    width: 100%;
+    max-width: 28rem;
+    text-align: center;
+}
+
+.zaffico-auth-back-link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-brand-green);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.zaffico-auth-back-link:hover {
+    color: var(--color-brand-green-800);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.zaffico-auth-layout .fi-simple-page {
+    width: 100%;
+}
+
+.zaffico-auth-layout .fi-simple-page-content {
+    padding: 2rem 1.75rem 2.25rem;
+    border-radius: 1.35rem;
+    border: 1px solid rgb(88 111 61 / 14%);
+    background: rgb(255 255 255 / 96%);
+    box-shadow:
+        0 1px 2px rgb(38 48 27 / 5%),
+        0 4px 6px rgb(38 48 27 / 4%),
+        0 24px 56px rgb(38 48 27 / 10%);
+    backdrop-filter: blur(12px);
+}
+
+@media (width >= 40rem) {
+    .zaffico-auth-layout .fi-simple-page-content {
+        padding: 2.25rem 2.25rem 2.5rem;
+    }
+}
+
+/* Desktop: logo in card is redundant with hero */
+@media (width >= 64rem) {
+    .zaffico-auth-layout .fi-simple-header .fi-logo {
+        display: none;
+    }
+}
+
+.zaffico-auth-layout .fi-simple-header {
+    margin-bottom: 0.5rem;
+}
+
+.zaffico-auth-layout .fi-simple-header-heading {
+    font-family: var(--font-display);
+    font-size: 1.625rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--color-brand-green-900);
+}
+
+.zaffico-auth-layout .fi-simple-header-subheading {
+    margin-top: 0.4rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: #57534e;
+}
+
+.zaffico-auth-layout .fi-input {
+    border-radius: 0.75rem;
+    border-color: rgb(88 111 61 / 22%);
+    padding-block: 0.65rem;
+    font-size: 0.9375rem;
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.zaffico-auth-layout .fi-input:focus {
+    border-color: var(--color-brand-green);
+    box-shadow: 0 0 0 3px rgb(88 111 61 / 18%);
+}
+
+.zaffico-auth-layout .fi-fo-field-wrp label {
+    font-weight: 600;
+    color: var(--color-brand-green-900);
+}
+
+.zaffico-auth-layout .fi-btn {
+    border-radius: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    padding-block: 0.7rem;
+}
+
+.zaffico-auth-layout .fi-btn-color-primary {
+    box-shadow: 0 4px 14px rgb(88 111 61 / 28%);
+}
+
+.zaffico-auth-layout .fi-btn-color-primary:hover {
+    box-shadow: 0 6px 18px rgb(88 111 61 / 34%);
+}
+
+/* —— Brand mark (header + login card) —— */
+
+.zaffico-brand-text {
+    font-size: 1.05rem;
+}
+
+.zaffico-brand-wordmark {
+    color: var(--color-brand-green);
+}
+
+.zaffico-brand-accent {
+    color: var(--color-brand-gold);
+}
+
+.fi-topbar .zaffico-brand-wordmark {
+    color: var(--color-brand-green-900);
+}
+
+/* —— Sidebar (light — Filament label colours are built for white backgrounds) —— */
+
+.fi-main-sidebar.fi-sidebar {
+    border-inline-end: 1px solid rgb(88 111 61 / 12%);
+    background: #fff;
+    box-shadow: none;
+}
+
+.fi-main-sidebar .fi-sidebar-nav {
+    padding-top: 1.25rem;
+}
+
+.fi-main-sidebar .fi-sidebar-group-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-brand-green-800);
+    opacity: 0.55;
+}
+
+.fi-main-sidebar .fi-sidebar-item-btn {
+    margin-inline: 0.25rem;
+    border-radius: 0.65rem;
+}
+
+.fi-main-sidebar .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover,
+.fi-main-sidebar .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:focus-visible {
+    background: var(--color-brand-green-50);
+}
+
+.fi-main-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background: var(--color-brand-green-50);
+    box-shadow: inset 3px 0 0 0 var(--color-brand-gold);
+}
+
+.fi-main-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
+    color: var(--color-brand-green-900);
+    font-weight: 600;
+}
+
+.fi-main-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon {
+    color: var(--color-brand-green);
+}
+
+.fi-main-sidebar .fi-sidebar-item-label {
+    color: rgb(41 37 36);
+    font-weight: 500;
+}
+
+.fi-main-sidebar .fi-sidebar-item-btn > .fi-icon {
+    color: rgb(120 113 108);
+}
+
+.fi-main-sidebar .fi-sidebar-collapse-btn,
+.fi-main-sidebar .fi-sidebar-open-collapse-sidebar-btn,
+.fi-main-sidebar .fi-sidebar-close-collapse-sidebar-btn {
+    color: var(--color-brand-green-800);
+}
+
+/* —— Main canvas —— */
+
+.fi-body {
+    background: var(--color-brand-green-50);
+}
+
+.fi-topbar {
+    border-bottom: 1px solid rgb(88 111 61 / 10%);
+    background: rgb(255 255 255 / 92%);
+    backdrop-filter: blur(10px);
+}
+
+.fi-main-ctn {
+    background: var(--color-brand-green-50);
+}
+
+.fi-page {
+    border-radius: 1rem;
+}
+
+.fi-wi-stats-overview-stat {
+    border-radius: 1rem;
+    border: 1px solid rgb(88 111 61 / 10%);
+    box-shadow: 0 1px 2px rgb(38 48 27 / 4%);
+}

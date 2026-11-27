@@ -2,6 +2,9 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Auth\Login;
+use App\Filament\Auth\RequestPasswordReset;
+use App\Filament\Auth\ResetPassword;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -26,10 +29,13 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login()
-            ->passwordReset()
+            ->viteTheme('resources/css/filament/admin/theme.css')
+            ->login(Login::class)
+            ->passwordReset(requestAction: RequestPasswordReset::class, resetAction: ResetPassword::class)
+            ->sidebarCollapsibleOnDesktop()
+            ->brandLogoHeight('2.25rem')
             ->profile()
-            ->brandName('ZAFFICO Admin')
+            ->brandName(config('zaffico.name').' Admin')
             ->brandLogo(fn () => view('filament.brand'))
             ->favicon(asset('images/brand/zaffico-icon.png'))
             ->darkMode(false)

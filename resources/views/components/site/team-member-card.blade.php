@@ -14,7 +14,7 @@
     @endif>
     <div class="aspect-square overflow-hidden rounded-2xl bg-brand-green-50">
         @if ($member->photo)
-            <img src="{{ Storage::url($member->photo) }}" alt="" loading="lazy"
+            <img src="{{ Storage::url($member->photo) }}" alt="" loading="lazy" decoding="async"
                 class="size-full object-cover transition-transform duration-500 group-hover:scale-105">
         @else
             <div class="image-placeholder size-full"></div>
@@ -33,7 +33,7 @@
             <template data-member-bio>
                 <div data-member-photo class="size-full">
                     @if ($member->photo)
-                        <img src="{{ Storage::url($member->photo) }}" alt="" class="size-full object-cover">
+                        <img src="{{ Storage::url($member->photo) }}" alt="" loading="lazy" decoding="async" class="size-full object-cover">
                     @else
                         <div class="image-placeholder size-full"></div>
                     @endif

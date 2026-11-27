@@ -1,14 +1,13 @@
 @php
     $contact = config('zaffico.contact');
+    $footerPlantations = \App\Models\Plantation::published()->ordered()->get(['title', 'slug']);
     $aboutLinks = [
+        'Careers' => route('careers.index'),
         'Background' => route('about.background'),
-        'Corporate Governance' => route('about').'#corporate-governance',
+        'Corporate Governance' => route('governance.index'),
         'Corporate Values' => route('about').'#philosophy',
-        'CSR' => route('about').'#csr',
-        'Governance' => route('about').'#governance',
+        'CSR' => route('csr.index'),
         'Health and Safety' => route('about').'#health-and-safety',
-        'Board Members' => route('team').'#board',
-        'Management Team' => route('team').'#management',
     ];
 @endphp
 
@@ -16,9 +15,9 @@
     <div class="container-site grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
         <div class="sm:col-span-2 lg:col-span-4">
             <a href="{{ route('home') }}" class="inline-flex items-center gap-4">
-                <img src="{{ asset('images/brand/zaffico-icon-gold.png') }}" alt="" class="size-16 shrink-0">
+                <img src="{{ asset('images/brand/zaffico-icon-gold.png') }}" alt="" loading="lazy" decoding="async" class="size-16 shrink-0">
                 <span>
-                    <span class="block max-w-56 font-display text-base leading-snug font-bold tracking-wide text-white uppercase">
+                    <span class="block max-w-56 font-display text-base leading-snug font-bold tracking-wide text-white">
                         {{ config('zaffico.legal_name') }}
                     </span>
                     <span class="mt-1 block font-display text-sm text-brand-gold italic">{{ config('zaffico.tagline') }}</span>
@@ -49,11 +48,19 @@
         </div>
 
         <div class="lg:col-span-3">
-            <h2 class="font-display text-base font-semibold text-white">Plantations</h2>
+            <h2 class="font-display text-base font-semibold text-white">
+                <a href="{{ route('plantations.index') }}" class="hover:text-white">Plantations</a>
+            </h2>
             <ul class="mt-5 columns-2 gap-x-6">
-                @foreach (config('zaffico.plantations') as $plantation)
-                    <li class="mb-3 break-inside-avoid">{{ $plantation }}</li>
-                @endforeach
+                @forelse ($footerPlantations as $plantation)
+                    <li class="mb-3 break-inside-avoid">
+                        <a href="{{ route('plantations.show', $plantation->slug) }}" class="hover:text-white">
+                            {{ $plantation->title }}
+                        </a>
+                    </li>
+                @empty
+                    <li class="mb-3 text-white/50">Pages coming soon</li>
+                @endforelse
             </ul>
         </div>
 

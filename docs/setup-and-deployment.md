@@ -41,9 +41,10 @@ php artisan migrate --seed
 # 4. Make uploaded files publicly reachable
 php artisan storage:link
 
-# 5. Create your first admin user (prompts for name, email, password)
-php artisan zaffico:create-admin --super
-# omit --super for a Content Editor
+# 5. Admin logins (created by migrate --seed above; password for both: password)
+#    superadmin@zaffico.co.zm — Super Admin (manages users)
+#    admin@zaffico.co.zm — Content Editor
+#    Production: php artisan zaffico:create-admin --super (min 12-character password)
 
 # 6. Run the app
 composer dev                  # or: php artisan serve  +  npm run dev
@@ -86,8 +87,9 @@ php artisan filament:optimize   # caches Filament components and icons
 
 - [ ] `APP_ENV=production`
 - [ ] `APP_DEBUG=false`
-- [ ] `APP_URL=https://<domain>`
+- [ ] `APP_URL=https://<domain>` (must match the live site URL exactly — sitemap and Search Console depend on it)
 - [ ] Strong, unique `DB_PASSWORD`
+- [ ] Google Search Console: add the property, then set either `GOOGLE_SITE_VERIFICATION` (HTML meta tag method) or `GOOGLE_SITE_VERIFICATION_HTML_FILE` (exact file name Google provides) in `.env`, deploy, and click **Verify** in Search Console. Submit `https://<domain>/sitemap.xml` under **Sitemaps**.
 - [ ] SMTP mail settings configured (for password resets)
 - [ ] `APP_KEY` generated and kept secret
 

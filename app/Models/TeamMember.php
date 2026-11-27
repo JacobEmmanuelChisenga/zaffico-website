@@ -4,9 +4,9 @@ namespace App\Models;
 
 use App\Enums\TeamGroup;
 use App\Models\Concerns\DeletesFiles;
+use App\Support\PublicMedia;
 use Database\Factories\TeamMemberFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -43,15 +43,18 @@ class TeamMember extends Model
         return ['photo'];
     }
 
-    #[Scope]
-    protected function active(Builder $query): void
+    public function photoUrl(): ?string
     {
-        $query->where('is_active', true);
+        return PublicMedia::url($this->photo);
     }
 
-    #[Scope]
-    protected function ordered(Builder $query): void
+    protected function scopeActive(Builder $query): Builder
     {
-        $query->orderBy('sort_order')->orderBy('name');
+        return $query->where('is_active', true);
+    }
+
+    protected function scopeOrdered(Builder $query): Builder
+    {
+        return $query->orderBy('sort_order')->orderBy('name');
     }
 }

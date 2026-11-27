@@ -2,13 +2,15 @@
 
 namespace Database\Seeders;
 
-use App\Enums\DocumentCategory;
 use App\Enums\GalleryItemType;
 use App\Enums\TeamGroup;
+use App\Models\CsrInitiative;
 use App\Models\Document;
 use App\Models\GalleryAlbum;
 use App\Models\NewsPost;
+use App\Models\Plantation;
 use App\Models\TeamMember;
+use App\Models\ValueAdditionSection;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -21,7 +23,7 @@ class ContentSeeder extends Seeder
     /**
      * @var list<string>
      */
-    private const UPLOAD_DIRECTORIES = ['news', 'gallery', 'team', 'documents'];
+    private const UPLOAD_DIRECTORIES = ['news', 'gallery', 'team', 'documents', 'csr'];
 
     public function run(): void
     {
@@ -33,42 +35,65 @@ class ContentSeeder extends Seeder
         $this->seedGallery();
         $this->seedTeam();
         $this->seedDocuments();
+        $this->seedPlantations();
+        $this->seedValueAddition();
+        $this->seedCsr();
+        $this->call(CareerSeeder::class);
     }
 
-    private function seedNews(): void
+    public function seedNews(): void
     {
-        foreach (NewsPost::factory(12)->make() as $post) {
-            $post->cover_image = $this->placeholderImage('news', $post->title);
-            $post->save();
-        }
+        $posts = require __DIR__.'/data/zaffico_news_posts.php';
 
-        NewsPost::factory(2)->draft()->create();
-        NewsPost::factory()->scheduled()->create();
-    }
+        $slugs = collect($posts)->pluck('slug');
 
-    private function seedGallery(): void
-    {
-        foreach (['Plantation Tour 2026', 'Nursery Operations', 'Community Outreach'] as $title) {
-            $album = GalleryAlbum::factory()->create([
-                'title' => $title,
-                'cover_image' => $this->placeholderImage('gallery/covers', $title),
-            ]);
+        NewsPost::query()->whereNotIn('slug', $slugs)->delete();
 
-            foreach (range(1, 6) as $order) {
-                $album->items()->create([
-                    'type' => GalleryItemType::Image,
-                    'image_path' => $this->placeholderImage('gallery/items', "{$title} {$order}"),
-                    'caption' => fake()->sentence(6),
-                    'sort_order' => $order,
-                ]);
+        foreach ($posts as $post) {
+            if (($post['cover_image'] ?? null) !== 'document' && blank($post['cover_image'] ?? null)) {
+                $post['cover_image'] = $this->placeholderImage('news', $post['title']);
             }
 
-            $album->items()->create([
-                'type' => GalleryItemType::Video,
-                'video_url' => 'https://www.youtube.com/watch?v='.fake()->regexify('[A-Za-z0-9_-]{11}'),
-                'caption' => "{$title} video",
-                'sort_order' => 7,
-            ]);
+            NewsPost::updateOrCreate(
+                ['slug' => $post['slug']],
+                collect($post)->except('slug')->merge([
+                    'is_published' => true,
+                ])->all(),
+            );
+        }
+    }
+
+    public function seedGallery(): void
+    {
+        $albums = require __DIR__.'/data/zaffico_gallery_albums.php';
+
+        $slugs = collect($albums)->pluck('slug');
+
+        GalleryAlbum::query()->whereNotIn('slug', $slugs)->delete();
+
+        foreach ($albums as $albumData) {
+            $items = $albumData['items'];
+            unset($albumData['items']);
+
+            $album = GalleryAlbum::updateOrCreate(
+                ['slug' => $albumData['slug']],
+                collect($albumData)->except('slug')->merge([
+                    'is_published' => true,
+                ])->all(),
+            );
+
+            foreach ($album->items as $item) {
+                $item->delete();
+            }
+
+            foreach ($items as $order => $item) {
+                $album->items()->create([
+                    'type' => GalleryItemType::Image,
+                    'image_path' => $item['image'],
+                    'caption' => $item['caption'],
+                    'sort_order' => $order + 1,
+                ]);
+            }
         }
     }
 
@@ -238,26 +263,209 @@ class ContentSeeder extends Seeder
         return $path;
     }
 
-    private function seedDocuments(): void
+    public function seedDocuments(): void
     {
-        $documents = [
-            ['Annual Report 2024', DocumentCategory::AnnualReport, '2025-06-30'],
-            ['Annual Report 2025', DocumentCategory::AnnualReport, '2026-06-30'],
-            ['Procurement Policy', DocumentCategory::Policy, '2025-01-15'],
-            ['Corporate Brochure', DocumentCategory::Brochure, '2026-03-01'],
+        $documents = require __DIR__.'/data/zaffico_documents.php';
+
+        $titles = collect($documents)->pluck('title');
+
+        Document::query()->whereNotIn('title', $titles)->delete();
+
+        foreach ($documents as $document) {
+            $record = Document::updateOrCreate(
+                ['title' => $document['title']],
+                collect($document)->except('title')->merge([
+                    'is_published' => true,
+                ])->all(),
+            );
+
+            $record->syncFileMetadata();
+            $record->saveQuietly();
+        }
+    }
+
+    private function seedPlantations(): void
+    {
+        $sort = 1;
+
+        foreach (config('zaffico.plantations') as $title) {
+            if ($title === 'Ndola Plantations') {
+                Plantation::create([
+                    'title' => 'Ndola Plantations',
+                    'slug' => 'ndola-plantations',
+                    'location' => 'Ndola and Luanshya, Copperbelt',
+                    'excerpt' => 'ZAFFICO PLC’s largest plantation group, with a total net area of 17,577.82 hectares across 741 compartments.',
+                    'body' => $this->ndolaPlantationsBody(),
+                    'sort_order' => $sort++,
+                    'is_published' => true,
+                    'published_at' => now()->subDay(),
+                ]);
+
+                continue;
+            }
+
+            Plantation::create([
+                'title' => $title,
+                'location' => null,
+                'excerpt' => "An overview of ZAFFICO’s {$title} plantation group.",
+                'body' => "<p>Content for {$title} is being prepared for the website. Please check back soon for full details of this plantation group.</p>",
+                'sort_order' => $sort++,
+                'is_published' => true,
+                'published_at' => now()->subDay(),
+            ]);
+        }
+    }
+
+    private function ndolaPlantationsBody(): string
+    {
+        return <<<'HTML'
+<p>Ndola Plantations Group is one of the four oldest Copperbelt based ZAFFICO PLC Plantations Group. It is also ZAFFICO PLC’s largest plantation group with a total net area of <strong>17,577.82 hectares</strong> spread across <strong>741 compartments</strong>. The Group has 90% of its tree plantations in the city of Ndola while 10% is in Luanshya district.</p>
+<p>Pine and Eucalyptus are the main exotic commercial tree species grown by Ndola Plantations Group. Pine covers a total net area of <strong>14,414.70 hectares</strong> equivalent to 82% of the total net area while Eucalyptus covers <strong>2,353.9 hectares</strong> representing 13% of the total area. Gmelina is also grown and covers a total net area of 99.4. A total of 709.8 hectares has been clear felled and will be replanted during the 2021 replanting season.</p>
+<p>The majority of the stands under Ndola Plantations are young stands below the age of 15 years that account for 87.3% of the net area and covers a net area of 15,344 hectares. The clear felled compartments account for 4% of the net area equivalent to 710 hectares.</p>
+<p>In quest to meet the strategic vision of replanting all clear felled areas Ndola Plantation Group has two nurseries which are Dola Hill and Mishishi Nurseries. The Dola Hill nursery has a total area of 2.6ha and it has a capacity of 3,500,000 seedlings while Mishishi nursery has a total area of 1.2ha and a capacity of 2,500,000 seedlings. Only the Dola Hill Nursery is operation at the moment as it has the capacity to raise the required seedlings to meet the replanting target for the Group.</p>
+<h2>Current operations</h2>
+<p>The station is currently undertaking manual and mechanical weeding, slashing, nursery operations, grading of firebreaks and fire control operations.</p>
+<p>The Group creates over 3,000 direct and indirect jobs by contracting 266 small scale roundwood customers and one large scale roundwood customer who are involved in sawmilling and wood processing. The transport sector also benefits from the harvesting operations at Ndola plantations as roundwood customers contract transporters to ferry roundwood from the harvesting sites to sawmilling sites and from the sawmilling sites to various timber sales points. Roundwood and sawn timber from the Plantation is used at various stages of construction hence benefiting the sector. The carpentry and joinery is another sector benefiting as their raw material is processed from roundwood.</p>
+HTML;
+    }
+
+    public function seedValueAddition(): void
+    {
+        $sections = [
+            [
+                'title' => 'Pole treatment',
+                'slug' => 'pole-treatment',
+                'image' => 'images/projects/poletreatement.png',
+                'excerpt' => 'Kalulushi–Sabina Road plant, commissioned 9 February 2018.',
+                'body' => <<<'HTML'
+<p>In the quest to diversify its business in accordance with the Strategic Plan, ZAFFICO operates a Pole Treatment Plant situated on Kalulushi-Sabina Road, 3.5 kilometres from the Kitwe–Chingola junction. ZAFFICO’s Pole Treatment Plant was commissioned by the Republican President on <strong>9 February 2018</strong>.</p>
+<p>The poles are treated using two preservatives, namely <strong>Tanalith (CCA)</strong> and <strong>Creosote</strong>. The main product line for the plant is transmission poles and any other poles which can be used for fencing and construction.</p>
+<p>The plant is currently in full production with a capacity to treat between <strong>4,000 and 6,000 poles per month</strong>.</p>
+HTML,
+                'sort_order' => 1,
+            ],
+            [
+                'title' => 'Wood preservation',
+                'slug' => 'wood-preservation',
+                'image' => 'images/projects/woodprservation.png',
+                'excerpt' => 'Longer service life for poles and less pressure on natural forests.',
+                'body' => <<<'HTML'
+<p>Treating wood with the appropriate preservative increases its service life to approximately <strong>30 to 40 years</strong> on average. It also helps to conserve our trees against deforestation due to accelerated indiscriminate logging.</p>
+<p>ZAFFICO is able to treat different sizes of poles to international standard as certified by the <strong>Zambia Bureau of Standards (ZABS)</strong>. The poles are derived from <strong>Eucalyptus grandis</strong> and <strong>Eucalyptus cloeziana</strong>.</p>
+<p>The pole size ranges from 1.5m to 20m with the diameter range of 2cm to 5cm as minimum to 17.5cm–20cm as maximum. However, special orders that are customer tailored are considered.</p>
+HTML,
+                'sort_order' => 2,
+            ],
+            [
+                'title' => 'Fencing poles',
+                'slug' => 'fencing-poles',
+                'image' => 'images/projects/fancingpoles.png',
+                'body' => <<<'HTML'
+<p>These pole sizes can be used for fencing and construction of farms, animal ranches, chicken runs and residences. These sizes range from <strong>1.5m to 4m</strong>. They can also be used for the construction of thatched houses such as chalets.</p>
+<p>The diameter ranges are <strong>2cm–5cm</strong>, <strong>6cm–10cm</strong>, <strong>11cm–15cm</strong> and <strong>16cm–20cm</strong>.</p>
+HTML,
+                'sort_order' => 3,
+            ],
+            [
+                'title' => 'Construction poles',
+                'slug' => 'construction-poles',
+                'image' => 'images/projects/constructionpoles.png',
+                'body' => <<<'HTML'
+<p>To support the construction industry in Zambia, ZAFFICO PLC produces poles ranging from <strong>5m to 8m</strong>. These can be used for the construction of chalets, bridges and other commercial structures like hotels.</p>
+<p>However, fencing poles may also be used as trusses to hold the roof of sheds and shelters while the bigger sizes are used as standing pillars.</p>
+HTML,
+                'sort_order' => 4,
+            ],
+            [
+                'title' => 'Transmission and utility poles',
+                'slug' => 'transmission-utility-poles',
+                'image' => 'images/projects/transmissionandutilitypoles.png',
+                'excerpt' => '9m to 20m poles for power, telecom, rural electrification and mining.',
+                'body' => <<<'HTML'
+<p>This is another category of poles produced by ZAFFICO PLC which ranges from <strong>9m to 20m</strong>. A utility pole is a wooden pole used to support overhead power lines such as cable, fibre optic cable and related equipment among them transformers and street lights.</p>
+<p>Utility poles carry electrical cables as a way to keep them insulated from the ground and out of the way of people and vehicles. The 16m to 20m poles are mostly used in the mines to increase the ground clearance for power lines for the huge machinery used. The diameters range from <strong>15cm to 23cm</strong>.</p>
+<p>Currently, ZAFFICO’s major clients for transmission poles are:</p>
+<ul>
+<li>ZESCO</li>
+<li>ZAMTEL</li>
+<li>Rural Electrification Authority (REA)</li>
+<li>Kansanshi Mine</li>
+<li>Kalumbila Mine</li>
+</ul>
+HTML,
+                'sort_order' => 5,
+            ],
+            [
+                'title' => 'Sawn timber and wet mill',
+                'slug' => 'sawn-timber',
+                'image' => 'images/projects/sawmill.jpeg',
+                'excerpt' => 'Processed timber from plantation roundwood, including the Kalulushi industrial wet mill.',
+                'body' => <<<'HTML'
+<p>ZAFFICO supplies quality <strong>sawn timber</strong> for construction, joinery and furniture manufacturing, processed from responsibly managed plantation-grown Eucalyptus and pine.</p>
+<p>As part of its 2024–2028 value-addition and industrialisation plan, the Corporation established an <strong>industrial wet mill in Kalulushi (US$7 million)</strong>, operational since 2025, to move further from selling raw roundwood toward processed wood products.</p>
+<p>The poles treated at the adjacent treatment plant and timber from the wet mill support Zambia’s construction, energy and agricultural sectors.</p>
+HTML,
+                'sort_order' => 6,
+            ],
+            [
+                'title' => 'Strategic investments',
+                'slug' => 'strategic-investments',
+                'excerpt' => 'Capital projects that expand boards, processing lines and plantation feedstock.',
+                'body' => <<<'HTML'
+<p>ZAFFICO has invested approximately <strong>US$41 million</strong> in timber value addition since 2018 to shift from selling raw timber to manufacturing processed wood products.</p>
+<h3>Key investments and projects</h3>
+<ul>
+<li><strong>Particleboard factory (US$30 million):</strong> Construction is underway, with about US$18 million committed to the contractor for design, production and installation. Commissioning is slated for <strong>2028</strong> to boost local manufacturing and reduce board imports.</li>
+<li><strong>Treatment and processing lines (US$3 million–US$4 million):</strong> Advanced creosote pole and timber treatment, plus a curio line and kiln to serve construction and agroforestry demand.</li>
+</ul>
+<h3>Planned products and growth</h3>
+<ul>
+<li>Long-term plans include <strong>plywood</strong> and <strong>briquettes</strong>.</li>
+<li>Plantation expansion targets aim to scale from roughly <strong>50,000–62,000 hectares</strong> toward <strong>100,000 hectares by 2028</strong>, supported by capital raising including a <strong>K1 billion rights issue</strong> at K2.53 per share (launched June 2026).</li>
+</ul>
+HTML,
+                'sort_order' => 7,
+            ],
         ];
 
-        foreach ($documents as [$title, $category, $publishedAt]) {
-            $path = 'documents/'.Str::slug($title).'.pdf';
-            Storage::disk('public')->put($path, $this->placeholderPdf($title));
+        $slugs = collect($sections)->pluck('slug');
 
-            Document::create([
-                'title' => $title,
-                'category' => $category,
-                'file_path' => $path,
-                'published_at' => $publishedAt,
-                'is_published' => true,
-            ]);
+        ValueAdditionSection::query()->whereNotIn('slug', $slugs)->delete();
+
+        foreach ($sections as $section) {
+            ValueAdditionSection::updateOrCreate(
+                ['slug' => $section['slug']],
+                $section + [
+                    'is_published' => true,
+                    'published_at' => now()->subDay(),
+                ],
+            );
+        }
+    }
+
+    public function seedCsr(): void
+    {
+        $initiatives = require __DIR__.'/data/zaffico_csr_initiatives.php';
+
+        $slugs = collect($initiatives)->pluck('slug');
+
+        CsrInitiative::query()->whereNotIn('slug', $slugs)->delete();
+
+        foreach ($initiatives as $initiative) {
+            $newsPostId = null;
+
+            if ($slug = $initiative['news_post_slug'] ?? null) {
+                $newsPostId = NewsPost::query()->where('slug', $slug)->value('id');
+            }
+
+            unset($initiative['news_post_slug']);
+
+            CsrInitiative::updateOrCreate(
+                ['slug' => $initiative['slug']],
+                $initiative + [
+                    'news_post_id' => $newsPostId,
+                ],
+            );
         }
     }
 
