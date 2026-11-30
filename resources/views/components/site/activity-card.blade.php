@@ -3,7 +3,7 @@
 @php
     $href = null;
     if (isset($activity['route'])) {
-        $href = route($activity['route']);
+        $href = route($activity['route'], $activity['slug'] ?? []);
         if (! empty($activity['anchor'])) {
             $href .= '#'.$activity['anchor'];
         }

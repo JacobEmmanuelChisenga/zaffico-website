@@ -73,7 +73,8 @@ docs/                   # This documentation
 | GET | `/team` | redirect | `team` → `/corporate-governance` |
 | GET | `/plantations` | `PlantationController@index` | `pages.plantations.index` |
 | GET | `/plantations/{slug}` | `PlantationController@show` | `pages.plantations.show` |
-| GET | `/value-addition` | `ValueAdditionController` | `pages.value-addition.index` |
+| GET | `/value-addition` | `ValueAdditionController@index` | `pages.value-addition.index` (facility hub) |
+| GET | `/value-addition/{slug}` | `ValueAdditionController@show` | `pages.value-addition.show` (CMS sections per facility from `config/zaffico.php` `value_addition_menu`) |
 | GET | `/corporate-announcements` | `DocumentController` | `corporate-announcements` |
 | GET | `/downloads` | redirect (301) | → `/corporate-announcements` |
 | GET | `/robots.txt` | `RobotsController` | Plain text; disallows `/admin`; links sitemap |

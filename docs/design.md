@@ -49,7 +49,7 @@ These are defined once in `resources/css/app.css` or as Blade components, and re
 | Plantations index | `pages/plantations/index.blade.php` | Card grid with tree icon, location, excerpt; no photos. |
 | Plantation page | `pages/plantations/show.blade.php` | Two-column layout: excerpt callout and CMS body on the left; sticky plantation sidebar on the right (mobile jump select). |
 | Plantation nav | `components/site/plantation-nav.blade.php` | Sidebar list with tree icons; active plantation in brand green. |
-| Value addition | `pages/value-addition/index.blade.php` | One scrollable page: jump links and stacked CMS sections (`value_addition_sections`). |
+| Value addition | `pages/value-addition/index.blade.php`, `show.blade.php` | Hub plus per-facility pages (pole treatment plant, sawmill, particleboard factory); header dropdown mirrors plantations. CMS sections grouped via `value_addition_menu` in config. |
 | Page banner | `components/site/page-header.blade.php` | Green band at the top of every inner page with breadcrumb, page title and optional introduction. |
 | News card | `components/site/news-card.blade.php` | Cover image, date, title, excerpt, "Read more". The whole card is clickable. |
 | Buttons | `.btn` with `.btn-primary`, `.btn-gold`, `.btn-outline`, `.btn-outline-light` | Rounded "pill" buttons. Gold and light outline are for dark backgrounds. |

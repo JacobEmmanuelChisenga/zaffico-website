@@ -1,7 +1,16 @@
 @props(['facility'])
 
 @php
-    $href = route($facility['route']).'#'.($facility['anchor'] ?? '');
+    if (! empty($facility['slug'])) {
+        $href = route('value-addition.show', $facility['slug']);
+    } elseif (! empty($facility['route'])) {
+        $href = route($facility['route'], $facility['route_params'] ?? []);
+        if (! empty($facility['anchor'])) {
+            $href .= '#'.$facility['anchor'];
+        }
+    } else {
+        $href = route('value-addition.index');
+    }
     $statusClass = match ($facility['status_tone'] ?? 'operating') {
         'construction' => 'bg-brand-gold-50 text-brand-gold-700 ring-brand-gold-100',
         default => 'bg-brand-green-50 text-brand-green-800 ring-brand-green-100',

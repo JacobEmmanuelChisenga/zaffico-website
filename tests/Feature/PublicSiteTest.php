@@ -63,7 +63,7 @@ class PublicSiteTest extends TestCase
             ->assertSee('Particleboard factory')
             ->assertSee('images/projects/construction.png', false)
             ->assertSee('Under Construction')
-            ->assertSee('value-addition#pole-treatment', false)
+            ->assertSee('value-addition/pole-treatment-plant', false)
             ->assertSee('From seedling to finished product')
             ->assertSee('Plantation forestry')
             ->assertSee('images/whatwedo/DSC04029(1).JPG.jpeg', false)
@@ -531,34 +531,39 @@ class PublicSiteTest extends TestCase
             ->assertSee('href="'.route('plantations.show', 'ichimpe').'"', false);
     }
 
-    public function test_value_addition_page_lists_cms_sections(): void
+    public function test_value_addition_index_lists_facilities(): void
+    {
+        $this->get(route('value-addition.index'))
+            ->assertOk()
+            ->assertSee('<title>Value addition | '.config('zaffico.name').'</title>', false)
+            ->assertSee('Value addition</h1>', false)
+            ->assertSee('Pole treatment plant')
+            ->assertSee('Sawmill')
+            ->assertSee('Particleboard factory')
+            ->assertSee('value-addition/pole-treatment-plant', false)
+            ->assertSee('value-addition/sawmill', false)
+            ->assertSee('value-addition/particleboard-factory', false);
+    }
+
+    public function test_value_addition_facility_page_lists_cms_sections(): void
     {
         ValueAdditionSection::factory()->create([
             'title' => 'Pole treatment',
             'slug' => 'pole-treatment',
-            'body' => '<p>Tanalith and Creosote preservatives.</p><p>Second paragraph with extra detail.</p><p>Third paragraph with additional plant capacity information.</p>',
+            'body' => '<p>Tanalith and Creosote preservatives.</p>',
             'sort_order' => 1,
         ]);
         ValueAdditionSection::factory()->draft()->create(['title' => 'Hidden section']);
 
-        $this->get(route('value-addition'))
+        $this->get(route('value-addition.show', 'pole-treatment-plant'))
             ->assertOk()
-            ->assertSee('<title>Value addition | '.config('zaffico.name').'</title>', false)
+            ->assertSee('<title>Pole treatment plant | '.config('zaffico.name').'</title>', false)
             ->assertSee('id="pole-treatment"', false)
-            ->assertSee('Value addition</h1>', false)
-            ->assertSee('At a glance')
-            ->assertSee('Pole treatment capacity')
-            ->assertSee('data-va-glance-panel', false)
-            ->assertSee('Our Growth Plans')
-            ->assertSee('Investments &amp; growth plans', false)
-            ->assertSee('Products &amp; services', false)
-            ->assertSee('data-va-strategic-grid', false)
-            ->assertSee('more prosperous Zambia')
-            ->assertSee('4,000–6,000')
-            ->assertSee('Tanalith and Creosote')
-            ->assertSee('Read more')
-            ->assertDontSee('Hidden section')
-            ->assertDontSee('On this page');
+            ->assertSee('Tanalith and Creosote', false)
+            ->assertSee('Facilities')
+            ->assertSee('aria-current="page"', false)
+            ->assertSee('value-addition/sawmill', false)
+            ->assertDontSee('Hidden section');
     }
 
     public function test_careers_page_lists_published_openings(): void

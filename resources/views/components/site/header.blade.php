@@ -12,7 +12,8 @@
         'url' => route($item['route']).($item['anchor'] ? '#'.$item['anchor'] : ''),
     ]);
     $aboutActive = request()->routeIs('about', 'about.*', 'csr.*', 'governance.index');
-    $valueAdditionActive = request()->routeIs('value-addition');
+    $navValueAddition = collect(config('zaffico.value_addition_menu'));
+    $valueAdditionActive = request()->routeIs('value-addition.*');
     $buyOnlineUrl = config('zaffico.buy_online_url');
 
     if ($overlay) {
@@ -123,8 +124,43 @@
                 </div>
             </div>
 
-            <a href="{{ route('value-addition') }}" class="{{ $desktopLink($valueAdditionActive) }}"
-                @if ($valueAdditionActive) aria-current="page" @endif>Value addition</a>
+            <div class="group relative" data-dropdown>
+                <button type="button" class="{{ $desktopLink($valueAdditionActive) }} inline-flex items-center gap-1"
+                    aria-expanded="false" aria-controls="value-addition-menu" data-dropdown-toggle>
+                    Value addition
+                    <x-site.icon name="chevron-down" class="size-4 transition-transform duration-200 group-hover:rotate-180 group-data-open:rotate-180" />
+                </button>
+
+                <div id="value-addition-menu"
+                    class="invisible absolute top-full left-1/2 w-72 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-data-open:visible group-data-open:translate-y-0 group-data-open:opacity-100">
+                    <div class="overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-stone-200">
+                        <ul class="space-y-0.5 p-2">
+                            @foreach ($navValueAddition as $item)
+                                @php
+                                    $active = request()->routeIs('value-addition.show') && request()->route('slug') === $item['slug'];
+                                @endphp
+                                <li>
+                                    <a href="{{ route('value-addition.show', $item['slug']) }}"
+                                        @class([
+                                            'group/item flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
+                                            'bg-brand-green-50 text-brand-green' => $active,
+                                            'text-stone-700 hover:bg-brand-green-50 hover:text-brand-green-900' => ! $active,
+                                        ])
+                                        @if ($active) aria-current="page" @endif>
+                                        <x-site.icon :name="$item['icon']" class="size-4 shrink-0 text-brand-green" />
+                                        <span class="min-w-0 flex-1 leading-snug">{{ $item['nav_label'] ?? $item['title'] }}</span>
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                        <div class="border-t border-stone-100 bg-stone-50 px-4 py-3">
+                            <a href="{{ route('value-addition.index') }}" class="link-arrow text-xs font-medium">
+                                All value addition <x-site.icon name="arrow-right" class="size-3.5" />
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <div class="group relative" data-dropdown>
                 <button type="button" class="{{ $desktopLink($resourceActive) }} inline-flex items-center gap-1"
@@ -233,7 +269,28 @@
                 </ul>
             </details>
 
-            <a href="{{ route('value-addition') }}" class="{{ $mobileLink($valueAdditionActive) }}">Value addition</a>
+            <details class="group" @if ($valueAdditionActive) open @endif>
+                <summary class="{{ $mobileLink($valueAdditionActive) }} flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
+                    Value addition
+                    <x-site.icon name="chevron-down" class="size-5 transition-transform group-open:rotate-180" />
+                </summary>
+                <ul class="mt-1 mb-2 ml-4 border-l border-brand-green-100 pl-3">
+                    <li>
+                        <a href="{{ route('value-addition.index') }}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-50">
+                            <x-site.icon name="info" class="size-4 text-brand-green" />
+                            Overview
+                        </a>
+                    </li>
+                    @foreach ($navValueAddition as $item)
+                        <li>
+                            <a href="{{ route('value-addition.show', $item['slug']) }}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-stone-700 hover:bg-stone-50">
+                                <x-site.icon :name="$item['icon']" class="size-4 text-brand-green" />
+                                {{ $item['nav_label'] ?? $item['title'] }}
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            </details>
 
             <details class="group" @if ($resourceActive) open @endif>
                 <summary class="{{ $mobileLink($resourceActive) }} flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">

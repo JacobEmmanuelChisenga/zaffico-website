@@ -27,7 +27,8 @@ Route::redirect('/team', '/corporate-governance')->name('team');
 Route::get('/plantations', [PlantationController::class, 'index'])->name('plantations.index');
 Route::get('/plantations/{slug}', [PlantationController::class, 'show'])->name('plantations.show');
 
-Route::get('/value-addition', ValueAdditionController::class)->name('value-addition');
+Route::get('/value-addition', [ValueAdditionController::class, 'index'])->name('value-addition.index');
+Route::get('/value-addition/{slug}', [ValueAdditionController::class, 'show'])->name('value-addition.show');
 
 Route::get('/csr', [CsrController::class, 'index'])->name('csr.index');
 Route::get('/csr/{slug}', [CsrController::class, 'show'])->name('csr.show');
