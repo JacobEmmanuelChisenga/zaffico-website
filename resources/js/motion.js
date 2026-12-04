@@ -1,4 +1,5 @@
 import { initCountUp } from './count-up';
+import { initShareholdingChart } from './shareholding-chart';
 import { initTimeline } from './timeline';
 
 /**
@@ -33,6 +34,7 @@ export function initMotion() {
             main.classList.add('page-enter--done');
         }
         initCountUp();
+        initShareholdingChart();
         initTimeline();
 
         return;
@@ -40,6 +42,7 @@ export function initMotion() {
 
     if (revealTargets.length === 0) {
         initCountUp();
+        initShareholdingChart();
         initTimeline();
 
         return;
@@ -73,5 +76,6 @@ export function initMotion() {
     revealTargets.forEach((element) => observer.observe(element));
 
     initCountUp();
+    initShareholdingChart();
     initTimeline();
 }

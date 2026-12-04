@@ -42,8 +42,10 @@ class SitemapController extends Controller
         $push('home', [], null, 'weekly', '1.0');
         $push('about', [], null, 'monthly', '0.9');
         $push('about.background', [], null, 'yearly', '0.7');
+        $push('about.shareholding', [], null, 'yearly', '0.7');
         $push('governance.index', [], null, 'monthly', '0.8');
         $push('plantations.index', [], null, 'weekly', '0.8');
+        $push('investors.index', [], null, 'weekly', '0.8');
         $push('value-addition.index', [], null, 'monthly', '0.7');
 
         foreach (config('zaffico.value_addition_menu', []) as $facility) {

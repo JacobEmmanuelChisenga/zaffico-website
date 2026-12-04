@@ -18,4 +18,25 @@ class FileUploads
             return $component->getUploadedFile($file, $storedFileNames);
         });
     }
+
+    /**
+     * Like {@see publicImage()}, but also previews legacy milestone filenames stored as
+     * `sawmill.png` under {@code public/images/background/}.
+     */
+    public static function milestoneImage(FileUpload $field): FileUpload
+    {
+        return $field->getUploadedFileUsing(function (BaseFileUpload $component, string $file, string|array|null $storedFileNames): ?array {
+            if ($meta = PublicMedia::uploadedFileMeta($file)) {
+                return $meta;
+            }
+
+            if (filled($file) && ! str_contains($file, '/')) {
+                if ($meta = PublicMedia::uploadedFileMeta('images/background/'.$file)) {
+                    return $meta;
+                }
+            }
+
+            return $component->getUploadedFile($file, $storedFileNames);
+        });
+    }
 }

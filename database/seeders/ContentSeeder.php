@@ -39,6 +39,7 @@ class ContentSeeder extends Seeder
         $this->seedValueAddition();
         $this->seedCsr();
         $this->call(CareerSeeder::class);
+        $this->call(SiteContentSeeder::class);
     }
 
     public function seedNews(): void

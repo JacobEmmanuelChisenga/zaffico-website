@@ -1,14 +1,17 @@
 <?php
 
+use App\Http\Controllers\BackgroundController;
 use App\Http\Controllers\CareerController;
 use App\Http\Controllers\CsrController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\GovernanceController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InvestorController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\PlantationController;
 use App\Http\Controllers\RobotsController;
+use App\Http\Controllers\ShareholdingController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\ValueAdditionController;
 use App\Models\CsrInitiative;
@@ -19,7 +22,8 @@ Route::get('/sitemap.xml', SitemapController::class);
 
 Route::get('/', HomeController::class)->name('home');
 
-Route::view('/about/background', 'pages.about.background')->name('about.background');
+Route::get('/about/background', BackgroundController::class)->name('about.background');
+Route::get('/about/shareholding', ShareholdingController::class)->name('about.shareholding');
 Route::get('/corporate-governance', GovernanceController::class)->name('governance.index');
 
 Route::redirect('/team', '/corporate-governance')->name('team');
@@ -43,6 +47,8 @@ Route::get('/about', function () {
 })->name('about');
 Route::get('/news', [NewsController::class, 'index'])->name('news.index');
 Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index');
+Route::get('/investors', InvestorController::class)->name('investors.index');
+
 Route::get('/corporate-announcements', DocumentController::class)->name('corporate-announcements');
 Route::permanentRedirect('/downloads', '/corporate-announcements');
 Route::view('/contact', 'pages.contact')->name('contact');

@@ -40,6 +40,7 @@ class SeoTest extends TestCase
             ->assertOk()
             ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
             ->assertSee('<loc>https://www.example.test</loc>', false)
+            ->assertSee('<loc>https://www.example.test/investors</loc>', false)
             ->assertSee('<loc>https://www.example.test/corporate-announcements</loc>', false)
             ->assertSee('<loc>https://www.example.test/news/zaffico-marathon</loc>', false);
     }

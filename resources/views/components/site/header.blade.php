@@ -14,6 +14,19 @@
     $aboutActive = request()->routeIs('about', 'about.*', 'csr.*', 'governance.index');
     $navValueAddition = collect(config('zaffico.value_addition_menu'));
     $valueAdditionActive = request()->routeIs('value-addition.*');
+    $investorItems = collect(config('zaffico.investor_menu'))->map(function (array $item) {
+        if (! empty($item['url'])) {
+            return $item + ['href' => $item['url']];
+        }
+
+        $href = route($item['route']);
+        if (! empty($item['anchor'])) {
+            $href .= '#'.$item['anchor'];
+        }
+
+        return $item + ['href' => $href];
+    });
+    $investorsActive = request()->routeIs('investors.*');
     $buyOnlineUrl = config('zaffico.buy_online_url');
 
     if ($overlay) {
@@ -163,6 +176,47 @@
             </div>
 
             <div class="group relative" data-dropdown>
+                <button type="button" class="{{ $desktopLink($investorsActive) }} inline-flex items-center gap-1"
+                    aria-expanded="false" aria-controls="investors-menu" data-dropdown-toggle>
+                    Investors
+                    <x-site.icon name="chevron-down" class="size-4 transition-transform duration-200 group-hover:rotate-180 group-data-open:rotate-180" />
+                </button>
+
+                <div id="investors-menu"
+                    class="invisible absolute top-full left-1/2 w-72 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-data-open:visible group-data-open:translate-y-0 group-data-open:opacity-100">
+                    <div class="overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-stone-200">
+                        <ul class="space-y-0.5 p-2">
+                            @foreach ($investorItems as $item)
+                                @php
+                                    $active = isset($item['active']) && $item['active'] && request()->routeIs($item['active']);
+                                @endphp
+                                <li>
+                                    <a href="{{ $item['href'] }}"
+                                        @class([
+                                            'group/item flex items-center gap-3 rounded-xl py-2.5 text-sm font-medium transition-colors',
+                                            'px-3' => empty($item['nested']),
+                                            'ms-3 px-3 text-[0.8125rem]' => ! empty($item['nested']),
+                                            'bg-brand-green-50 text-brand-green' => $active,
+                                            'text-stone-700 hover:bg-brand-green-50 hover:text-brand-green-900' => ! $active,
+                                        ])
+                                        @if (! empty($item['external'])) target="_blank" rel="noopener noreferrer" @endif
+                                        @if ($active) aria-current="page" @endif>
+                                        <x-site.icon :name="$item['icon']" class="size-4 shrink-0 text-brand-green" />
+                                        <span class="min-w-0 flex-1 leading-snug">{{ $item['label'] }}</span>
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                        <div class="border-t border-stone-100 bg-stone-50 px-4 py-3">
+                            <a href="{{ route('investors.index') }}" class="link-arrow text-xs font-medium">
+                                Investor relations home <x-site.icon name="arrow-right" class="size-3.5" />
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="group relative" data-dropdown>
                 <button type="button" class="{{ $desktopLink($resourceActive) }} inline-flex items-center gap-1"
                     aria-expanded="false" aria-controls="resources-menu" data-dropdown-toggle>
                     Resources
@@ -286,6 +340,29 @@
                             <a href="{{ route('value-addition.show', $item['slug']) }}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-stone-700 hover:bg-stone-50">
                                 <x-site.icon :name="$item['icon']" class="size-4 text-brand-green" />
                                 {{ $item['nav_label'] ?? $item['title'] }}
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            </details>
+
+            <details class="group" @if ($investorsActive) open @endif>
+                <summary class="{{ $mobileLink($investorsActive) }} flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
+                    Investors
+                    <x-site.icon name="chevron-down" class="size-5 transition-transform group-open:rotate-180" />
+                </summary>
+                <ul class="mt-1 mb-2 ml-4 border-l border-brand-green-100 pl-3">
+                    @foreach ($investorItems as $item)
+                        <li @class(['ms-2' => ! empty($item['nested'])])>
+                            <a href="{{ $item['href'] }}"
+                                @class([
+                                    'flex items-center gap-3 rounded-lg py-2.5 text-sm text-stone-700 hover:bg-stone-50',
+                                    'px-3' => empty($item['nested']),
+                                    'px-3 text-[0.8125rem]' => ! empty($item['nested']),
+                                ])
+                                @if (! empty($item['external'])) target="_blank" rel="noopener noreferrer" @endif>
+                                <x-site.icon :name="$item['icon']" @class(['size-4 text-brand-green', 'size-3.5' => ! empty($item['nested'])]) />
+                                {{ $item['label'] }}
                             </a>
                         </li>
                     @endforeach

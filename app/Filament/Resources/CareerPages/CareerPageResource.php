@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\CareerPages;
 
+use App\Filament\Concerns\RegistersSingletonNavigation;
 use App\Filament\Resources\CareerPages\Pages\EditCareerPage;
 use App\Filament\Resources\CareerPages\Schemas\CareerPageForm;
 use App\Models\CareerPage;
@@ -9,10 +10,13 @@ use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Database\Eloquent\Model;
 use UnitEnum;
 
 class CareerPageResource extends Resource
 {
+    use RegistersSingletonNavigation;
+
     protected static ?string $model = CareerPage::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
@@ -49,10 +53,8 @@ class CareerPageResource extends Resource
         ];
     }
 
-    public static function getNavigationUrl(): string
+    public static function singletonRecord(): Model
     {
-        $record = CareerPage::content();
-
-        return static::getUrl('edit', ['record' => $record]);
+        return CareerPage::content();
     }
 }

@@ -42,7 +42,7 @@ class AdminPanelProvider extends PanelProvider
             ->colors([
                 'primary' => Color::hex('#586f3d'),
             ])
-            ->navigationGroups(['Content', 'Organisation', 'Administration'])
+            ->navigationGroups(['Content', 'Site', 'Organisation', 'Careers', 'Administration'])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([

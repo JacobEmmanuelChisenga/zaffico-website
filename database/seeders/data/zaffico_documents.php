@@ -34,7 +34,7 @@ return [
     ],
     [
         'title' => 'Annual General Meeting 2025 — Trading Statement',
-        'category' => DocumentCategory::AnnualReport,
+        'category' => DocumentCategory::FinancialStatement,
         'file_path' => 'https://bit.ly/421xy70',
         'published_at' => '2025-03-13',
     ],

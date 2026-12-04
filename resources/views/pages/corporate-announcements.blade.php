@@ -1,17 +1,16 @@
 @php
     $categoryIntros = [
-        'annual_report' => 'Shareholder reports, abridged statements and trading disclosures.',
         'policy' => 'Corporate policies and procedures published for stakeholders.',
         'brochure' => 'Strategic plans, corporate profiles and overview publications.',
-        'other' => 'Notices, circulars and other official communications.',
+        'other' => 'AGM and EGM notices, circulars and other shareholder communications.',
     ];
 @endphp
 
 @php($pageTitle = config('zaffico.corporate_announcements_title'))
 <x-layouts.site :title="$pageTitle"
-    :description="'Official publications, strategic plans and shareholder notices from '.config('zaffico.legal_name').'.'">
+    :description="'Corporate policies, strategic plans and official publications from '.config('zaffico.legal_name').'.'">
     <x-site.page-header :title="$pageTitle"
-        :lead="'Annual reports, policies, strategic plans and shareholder notices published by '.config('zaffico.legal_name').'.'" />
+        :lead="'Policies, strategic plans and meeting notices. Annual reports and financial statements are on Investor relations.'" />
 
     @if ($categories->isEmpty())
         <section class="section">
@@ -23,65 +22,73 @@
             </div>
         </section>
     @else
-        <div class="border-b border-stone-200 bg-stone-50">
-            <div class="container-site space-y-5 py-6 sm:space-y-6 sm:py-8">
-                <p class="max-w-3xl text-base leading-relaxed text-stone-600">
-                    <span class="font-semibold text-brand-green">{{ $totalDocuments }}</span>
-                    Published {{ Str::plural('document', $totalDocuments) }} below.
-                    Files are added as they are approved for publication.
-                    <span>Missing something?</span>
-                    <a href="{{ route('contact') }}" class="link-arrow ms-2 inline-flex whitespace-nowrap sm:ms-2.5">Contact corporate services</a>
-                </p>
+        <section class="border-b border-stone-200 bg-stone-50">
+            <div class="container-site max-w-3xl py-8 sm:py-10">
+                <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+                    <div>
+                        <p class="text-sm text-stone-600">
+                            <span class="font-semibold tabular-nums text-brand-green">{{ $totalDocuments }}</span>
+                            published {{ Str::plural('document', $totalDocuments) }}.
+                            Files appear here after approval.
+                        </p>
+                        <a href="{{ route('contact') }}" class="link-arrow mt-3 text-sm">Contact corporate services</a>
+                    </div>
+                    <a href="{{ route('investors.index') }}" class="link-arrow shrink-0 text-sm font-semibold">
+                        Investor relations
+                        <x-site.icon name="arrow-right" class="size-4" />
+                    </a>
+                </div>
 
-                <nav aria-label="Document categories" class="flex flex-wrap gap-2.5 sm:gap-3">
+                <nav aria-label="Document categories" class="mt-8 flex flex-wrap gap-2">
                     @foreach ($categories as $category)
-                        <a href="#{{ $category->value }}" class="btn btn-outline px-4 py-2.5 text-xs font-semibold">
-                            <span>{{ $category->getLabel() }}</span>
-                            <span
-                                class="ms-2 rounded-full bg-brand-green-50 px-2 py-0.5 text-[10px] font-bold text-brand-green tabular-nums">
+                        <a
+                            href="#{{ $category->value }}"
+                            class="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-stone-700 ring-1 ring-stone-200 transition hover:bg-brand-green-50 hover:text-brand-green hover:ring-brand-green/30"
+                        >
+                            {{ $category->getLabel() }}
+                            <span class="rounded-full bg-brand-green-50 px-1.5 py-px text-[10px] font-bold text-brand-green tabular-nums">
                                 {{ $grouped->get($category->value)->count() }}
                             </span>
                         </a>
                     @endforeach
                 </nav>
             </div>
-        </div>
+        </section>
 
-        @foreach ($categories as $category)
-            @php($documents = $grouped->get($category->value))
+        <section class="section !py-10 sm:!py-12">
+            <div class="container-site max-w-3xl space-y-12 sm:space-y-14">
+                @foreach ($categories as $category)
+                    @php($documents = $grouped->get($category->value))
 
-            <section id="{{ $category->value }}" @class([
-                'scroll-mt-28 border-t border-stone-200 py-12 sm:py-16 lg:py-20',
-                'bg-stone-50' => $loop->odd,
-            ])>
-                <div class="container-site">
-                    <header class="max-w-2xl">
-                        <h2 class="text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl">{{ $category->getLabel() }}</h2>
-                        @if ($intro = $categoryIntros[$category->value] ?? null)
-                            <p class="mt-4 text-lg leading-relaxed text-stone-600">{{ $intro }}</p>
-                        @endif
-                    </header>
+                    <div id="{{ $category->value }}" class="scroll-mt-28">
+                        <header>
+                            <p class="eyebrow">{{ $category->getLabel() }}</p>
+                            @if ($intro = $categoryIntros[$category->value] ?? null)
+                                <p class="mt-2 max-w-2xl text-sm leading-relaxed text-stone-600">{{ $intro }}</p>
+                            @endif
+                        </header>
 
-                    <ul class="mt-10 grid items-stretch gap-6 sm:mt-12 md:grid-cols-2 md:gap-8">
-                        @foreach ($documents as $document)
-                            <li class="flex min-w-0">
-                                <x-site.document-card :document="$document" />
-                            </li>
-                        @endforeach
-                    </ul>
-                </div>
-            </section>
-        @endforeach
+                        <ul class="mt-5 space-y-2.5 sm:mt-6">
+                            @foreach ($documents as $document)
+                                <li>
+                                    <x-site.document-card :document="$document" layout="list" :compact="true" />
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endforeach
+            </div>
+        </section>
 
-        <section class="section border-t border-stone-200 bg-brand-gold-50">
-            <div class="container-site max-w-3xl text-center">
-                <h2 class="text-2xl font-semibold text-stone-900 sm:text-3xl">Looking for LuSE filings or investor packs?</h2>
-                <p class="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-stone-600">
-                    Additional investor materials may be available through the Lusaka Securities Exchange or by request from ZAFFICO Corporate Services.
+        <section class="border-t border-stone-200 bg-brand-green-50/60 py-10 sm:py-12">
+            <div class="container-site max-w-2xl text-center">
+                <p class="text-sm text-stone-600">
+                    Annual reports, financial statements and trading updates are published under
+                    <a href="{{ route('investors.index') }}" class="font-semibold text-brand-green hover:underline">Investor relations</a>.
                 </p>
-                <div class="mt-8 flex flex-wrap justify-center gap-3">
-                    <a href="{{ route('news.index') }}" class="btn btn-outline">Latest news</a>
-                    <a href="{{ route('contact') }}" class="btn btn-primary">Contact us</a>
+                <div class="mt-6 flex flex-wrap justify-center gap-3">
+                    <a href="{{ route('investors.index') }}" class="btn btn-primary text-sm">Investor relations</a>
+                    <a href="{{ route('news.index') }}" class="btn btn-outline text-sm">Latest news</a>
                 </div>
             </div>
         </section>

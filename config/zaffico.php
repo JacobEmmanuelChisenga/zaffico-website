@@ -30,6 +30,13 @@ return [
 
     'corporate_announcements_title' => 'Corporate announcements',
 
+    // Document categories shown on /corporate-announcements (not investor filings).
+    'corporate_announcement_categories' => [
+        'policy',
+        'brochure',
+        'other',
+    ],
+
     'name' => 'Zaffico Plc',
 
     'legal_name' => 'Zaffico Plc',
@@ -46,28 +53,28 @@ return [
     // Home page hero slideshow (public/images/headimages/) — nursery → plantation → treated poles → mill.
     'hero_images' => [
         [
-            'src' => 'images/headimages/plantingseedlings.jpeg',
+            'src' => 'images/headimages/plantingseedlings.webp',
             'alt' => 'ZAFFICO workers planting seedlings in the nursery',
             'caption_title' => 'Growing Tomorrow\'s Forests.',
             'caption' => 'We raise quality seedlings to support sustainable forestry and future plantations.',
             'object_position' => '50% 72%',
         ],
         [
-            'src' => 'images/headimages/intheplantation.jpeg',
+            'src' => 'images/headimages/intheplantation.webp',
             'alt' => 'ZAFFICO staff working in the pine plantation',
             'caption_title' => 'Nurturing Forests for Generations.',
             'caption' => 'We establish and manage forest plantations to ensure a sustainable supply of timber.',
             'object_position' => '50% 78%',
         ],
         [
-            'src' => 'images/headimages/treatedpoles1.png',
+            'src' => 'images/headimages/treatedpoles1.webp',
             'alt' => 'Treated utility poles at the ZAFFICO pole treatment plant',
             'caption_title' => 'Treated for Lasting Performance.',
             'caption' => 'We treat Poles for durable solutions in transmission, construction and fencing.',
             'object_position' => '42% 52%',
         ],
         [
-            'src' => 'images/headimages/producingpluncks1.jpeg',
+            'src' => 'images/headimages/producingpluncks1.webp',
             'alt' => 'Processing timber planks at ZAFFICO',
             'caption_title' => 'Turning Timber into Possibilities.',
             'caption' => 'Our sawmill operations transform logs into timber products for construction, manufacturing and other industries.',
@@ -88,6 +95,7 @@ return [
     'about_menu' => [
         ['title' => 'About Us', 'text' => 'A subsidiary of the Industrial Development Corporation Zambia.', 'icon' => 'info', 'route' => 'about', 'anchor' => 'overview'],
         ['title' => 'Our Background', 'text' => 'Incorporated in September 1982 under the Companies Act of Zambia.', 'icon' => 'clock', 'route' => 'about.background', 'anchor' => null],
+        ['title' => 'Shareholding structure', 'text' => 'How Zaffico Plc share capital is held following our LuSE listing.', 'icon' => 'chart', 'route' => 'about.shareholding', 'anchor' => null],
         ['title' => 'Corporate Philosophy', 'text' => 'The values and ethos that guide our Board, Management and Staff.', 'icon' => 'star', 'route' => 'about', 'anchor' => 'philosophy'],
         ['title' => 'Director\'s Message', 'text' => 'Listed on the Lusaka Securities Exchange since February 2020.', 'icon' => 'chat', 'route' => 'about', 'anchor' => 'directors-message'],
         ['title' => 'Corporate Governance', 'text' => 'How we are governed as a listed company.', 'icon' => 'briefcase', 'route' => 'governance.index', 'anchor' => 'overview'],
@@ -101,6 +109,82 @@ return [
         ['label' => 'News', 'icon' => 'chat', 'route' => 'news.index', 'active' => 'news.*'],
         ['label' => 'Gallery', 'icon' => 'photo', 'route' => 'gallery.index', 'active' => 'gallery.*'],
         ['label' => 'Corporate announcements', 'icon' => 'document', 'route' => 'corporate-announcements', 'active' => 'corporate-announcements'],
+    ],
+
+    'investor' => [
+        'title' => 'Investor relations',
+        'lead' => 'Downloads and reports for Zaffico Plc shareholders, listed on the Lusaka Securities Exchange (LuSE) since February 2020.',
+        'listed_since' => 'February 2020',
+        'exchange' => 'Lusaka Securities Exchange (LuSE)',
+        // PLACEHOLDER: confirm the official LuSE issuer page URL with Corporate Services.
+        'luse_url' => 'https://www.luse.co.zm/',
+        'investor_contact_email' => 'info@zaffico.co.zm',
+    ],
+
+    // Main nav "Investors" dropdown. Use route+anchor, route only, or external url.
+    'investor_menu' => [
+        ['label' => 'Investor overview', 'icon' => 'info', 'route' => 'investors.index', 'anchor' => null, 'active' => 'investors.*'],
+        ['label' => 'Downloads and reports', 'icon' => 'document', 'route' => 'investors.index', 'anchor' => 'downloads-and-reports', 'active' => 'investors.*'],
+    ],
+
+    'shareholding_structure' => [
+        'lead' => 'Zaffico Plc is a listed public company. Share capital is held by institutional shareholders and the investing public.',
+        'intro' => [
+            'Following the listing on the Lusaka Securities Exchange in February 2020, the ownership of Zaffico Plc reflects a balance between strategic state-linked institutions, pension funds, workers’ compensation arrangements and public shareholders.',
+            'The chart below shows the published shareholding structure as a percentage of total issued share capital.',
+        ],
+        'holdings' => [
+            [
+                'short_name' => 'IDC',
+                'name' => 'Industrial Development Corporation (IDC)',
+                'percent' => 65,
+                'detail' => 'Majority shareholder through the Government’s industrial development holding company.',
+                'color' => '#4a8f3c',
+            ],
+            [
+                'short_name' => 'NAPSA',
+                'name' => 'National Pension Scheme Authority (NAPSA)',
+                'percent' => 25,
+                'detail' => 'Pension fund investment in the listed entity.',
+                'color' => '#1a74b8',
+            ],
+            [
+                'short_name' => 'WCFCB',
+                'name' => 'Workers’ Compensation Fund Control Board',
+                'percent' => 7,
+                'detail' => 'Shareholding held through the workers’ compensation fund.',
+                'color' => '#d9a526',
+            ],
+            [
+                'short_name' => 'Public',
+                'name' => 'Public',
+                'percent' => 5,
+                'detail' => 'Employees, retail and institutional investors.',
+                'color' => '#c45d4e',
+            ],
+        ],
+    ],
+
+    'investor_sections' => [
+        [
+            'id' => 'downloads-and-reports',
+            'title' => 'Downloads and reports',
+            'lead' => 'Annual reports and published financial statements for shareholders.',
+            'subsections' => [
+                [
+                    'id' => 'annual-reports',
+                    'title' => 'Annual reports',
+                    'lead' => 'Annual reports, abridged financial statements and related year-end disclosures.',
+                    'categories' => ['annual_report'],
+                ],
+                [
+                    'id' => 'financial-statements',
+                    'title' => 'Financial statements',
+                    'lead' => 'Interim results, trading statements and other published financial updates.',
+                    'categories' => ['financial_statement'],
+                ],
+            ],
+        ],
     ],
 
     // Footer and public list come from the Plantation CMS records.

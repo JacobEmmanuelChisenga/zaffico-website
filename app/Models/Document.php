@@ -102,6 +102,10 @@ class Document extends Model
             return 'PDF';
         }
 
+        if ($this->isExternalFile()) {
+            return 'Link';
+        }
+
         return strtoupper(pathinfo($this->file_path, PATHINFO_EXTENSION) ?: 'File');
     }
 

@@ -9,6 +9,8 @@ use App\Models\CsrInitiative;
 use App\Models\GalleryAlbum;
 use App\Models\NewsPost;
 use App\Models\Plantation;
+use App\Models\ShareholdingEntry;
+use App\Models\SiteSetting;
 use App\Models\TeamMember;
 use App\Models\ValueAdditionSection;
 use Database\Seeders\DocumentsSeeder;
@@ -35,10 +37,10 @@ class PublicSiteTest extends TestCase
             ->assertOk()
             ->assertSee(config('zaffico.tagline'))
             ->assertDontSee('Explore plantations')
-            ->assertSee('images/headimages/plantingseedlings.jpeg', false)
-            ->assertSee('images/headimages/intheplantation.jpeg', false)
-            ->assertSee('images/headimages/treatedpoles1.png', false)
-            ->assertSee('images/headimages/producingpluncks1.jpeg', false)
+            ->assertSee('images/headimages/plantingseedlings.webp', false)
+            ->assertSee('images/headimages/intheplantation.webp', false)
+            ->assertSee('images/headimages/treatedpoles1.webp', false)
+            ->assertSee('images/headimages/producingpluncks1.webp', false)
             ->assertSee('Growing Tomorrow\'s Forests.')
             ->assertSee('We raise quality seedlings to support sustainable forestry and future plantations.')
             ->assertDontSee('images/headimages/image.png', false)
@@ -129,11 +131,44 @@ class PublicSiteTest extends TestCase
             ->assertSee('href="'.route('corporate-announcements').'"', false);
     }
 
+    public function test_investors_dropdown_links_to_hub_and_sections(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('aria-controls="investors-menu"', false)
+            ->assertSee('Investors', false)
+            ->assertSee('href="'.route('investors.index').'"', false)
+            ->assertSee('Downloads and reports', false)
+            ->assertSee('href="'.route('investors.index').'#downloads-and-reports"', false)
+            ->assertDontSee('href="'.route('investors.index').'#annual-reports"', false)
+            ->assertDontSee('href="'.route('investors.index').'#financial-statements"', false)
+            ->assertDontSee('Shareholder notices', false)
+            ->assertDontSee('LuSE filings', false);
+    }
+
+    public function test_investors_page_lists_shareholder_documents_by_section(): void
+    {
+        $this->seed(DocumentsSeeder::class);
+
+        $this->get(route('investors.index'))
+            ->assertOk()
+            ->assertSee('<title>Investor relations | '.config('zaffico.name').'</title>', false)
+            ->assertSee('id="downloads-and-reports"', false)
+            ->assertSee('id="annual-reports"', false)
+            ->assertSee('id="financial-statements"', false)
+            ->assertSee('Downloads and reports', false)
+            ->assertSee('Annual General Meeting 2025 — Abridged Statement')
+            ->assertSee('Annual General Meeting 2025 — Trading Statement')
+            ->assertDontSee('Notice of Extraordinary General Meeting')
+            ->assertDontSee('Strategic Plan 2024 to 2028');
+    }
+
     public function test_about_dropdown_links_to_each_section(): void
     {
         $this->get('/')
             ->assertOk()
             ->assertSee('aria-controls="about-menu"', false)
+            ->assertSee('href="'.route('about.shareholding').'"', false)
             ->assertSee('href="'.route('about').'#directors-message"', false)
             ->assertSee('href="'.route('governance.index').'#board"', false)
             ->assertSee('href="'.route('governance.index').'#management"', false)
@@ -238,6 +273,56 @@ class PublicSiteTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('href="'.route('about.background').'"', false);
+    }
+
+    public function test_site_settings_override_public_config(): void
+    {
+        SiteSetting::content()->update(['vision' => 'CMS vision statement for testing.']);
+
+        $this->get(route('about'))
+            ->assertOk()
+            ->assertSee('CMS vision statement for testing.', false);
+    }
+
+    public function test_cms_shareholding_entries_appear_on_public_page(): void
+    {
+        ShareholdingEntry::query()->delete();
+
+        ShareholdingEntry::factory()->create([
+            'short_name' => 'TEST',
+            'name' => 'Test Holder (CMS)',
+            'percent' => 100,
+            'sort_order' => 0,
+        ]);
+
+        $this->get(route('about.shareholding'))
+            ->assertOk()
+            ->assertSee('Test Holder (CMS)', false)
+            ->assertSee('100%', false);
+    }
+
+    public function test_shareholding_page_shows_ownership_breakdown(): void
+    {
+        $this->get(route('about.shareholding'))
+            ->assertOk()
+            ->assertSee('<title>Shareholding structure | '.config('zaffico.name').'</title>', false)
+            ->assertSee('Industrial Development Corporation (IDC)', false)
+            ->assertSee('National Pension Scheme Authority (NAPSA)', false)
+            ->assertSee('Workers’ Compensation Fund Control Board', false)
+            ->assertSee('Employees, retail and institutional investors', false)
+            ->assertSee('data-shareholding-chart', false)
+            ->assertSee('images/shareholders/idc.png', false)
+            ->assertSee('images/shareholders/napsa.png', false)
+            ->assertSee('conic-gradient', false)
+            ->assertSee('65%', false)
+            ->assertSee('25%', false)
+            ->assertSee('7%', false)
+            ->assertSee('5%', false);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Shareholding structure', false)
+            ->assertSee('href="'.route('about.shareholding').'"', false);
     }
 
     public function test_legacy_team_url_redirects_to_governance(): void
@@ -374,11 +459,12 @@ class PublicSiteTest extends TestCase
         $this->get(route('corporate-announcements'))
             ->assertOk()
             ->assertSee('<title>'.config('zaffico.corporate_announcements_title').' | '.config('zaffico.name').'</title>', false)
+            ->assertSee('Investor relations')
             ->assertSee('Strategic Plan 2024 to 2028')
             ->assertSee('Notice of Extraordinary General Meeting')
-            ->assertSee('id="annual_report"', false)
-            ->assertSee('Published documents', false)
             ->assertSee('documents/strategic-plan-2024-2028.pdf', false)
+            ->assertDontSee('id="annual_report"', false)
+            ->assertDontSee('Annual General Meeting 2025 — Trading Statement')
             ->assertDontSee('This page is being built');
     }
 
